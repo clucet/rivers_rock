@@ -1,6 +1,6 @@
 # Publications Facebook — Rivers Rock Rouen
 
-_Mis à jour le 28 juin 2026 — Concert Montigny annulé, nouvelle stratégie de contenu._
+_Mis à jour le 1er juillet 2026 — Identité visuelle Rock Brut finalisée et en ligne._
 
 ---
 
@@ -18,12 +18,12 @@ _Mis à jour le 28 juin 2026 — Concert Montigny annulé, nouvelle stratégie d
 > 
 > Prochaines dates à venir — suivez-nous pour ne rien rater !
 > 
-> 📧 riversrock_rouen@gmail.com
+> 📧 contact@riversrock.fr
 > 📷 @riversrock_rouen
 > 
 > #RiversRock #Rouen #NouveauGroupe #ReprisesRock #RockNormandie
 
-> **Visuel :** bannière Facebook de la proposition gagnante (quand choisie)
+> **Visuel :** bannière Facebook Rock Brut — `propositions/02-rock-brut/assets/templates/facebook-banner.png`
 
 ---
 
@@ -68,11 +68,11 @@ _Mis à jour le 28 juin 2026 — Concert Montigny annulé, nouvelle stratégie d
 > 
 > Contactez-nous pour programmer un concert et découvrir notre répertoire en live !
 > 
-> 📧 riversrock_rouen@gmail.com
+> 📧 contact@riversrock.fr
 > 
 > #Setlist #ReprisesRock #Rouen #Concert
 
-> **Visuel :** capture d'écran de la première page de la setlist PDF de la proposition gagnante
+> **Visuel :** capture d'écran de la première page de la setlist PDF Rock Brut
 
 ---
 
@@ -89,61 +89,19 @@ _Mis à jour le 28 juin 2026 — Concert Montigny annulé, nouvelle stratégie d
 > 
 > Setlist modulable (45 min / 1h / 1h30). Sonorisation autonome possible.
 > 
-> Nous finalisons actuellement notre identité visuelle — nouveau concert annoncé prochainement.
+> Notre identité visuelle Rock Brut est en ligne — découvrez-la sur riversrock.fr
 > 
 > Contactez-nous pour un devis :
-> 📧 riversrock_rouen@gmail.com
+> 📧 contact@riversrock.fr
 > 📷 @riversrock_rouen
 > 
 > #RiversRock #Booking #GroupeNormandie #Concert76 #MusiqueLive
 
-> **Visuel :** `propositions/XX-gagnant/assets/templates/facebook-banner.png`
+> **Visuel :** `propositions/02-rock-brut/assets/templates/facebook-banner.png`
 
 ---
 
-## Publication n°5 — Annulation concert Montigny
-
-> **Texte :**
-> 🚫 **Concert de Montigny annulé**
-> 
-> Suite à des circonstances indépendantes de notre volonté, notre concert prévu aux Soirées Nocturnes de Montigny est annulé.
-> 
-> Nous présentons nos excuses à celles et ceux qui comptaient venir.
-> 
-> **Mais ce n'est que partie remise !** 🎸
-> 
-> De nouvelles dates arrivent très bientôt. Suivez-nous pour être les premiers informés.
-> 
-> 📧 riversrock_rouen@gmail.com
-> 📷 @riversrock_rouen
-> 
-> #RiversRock #Montigny #ConcertAnnulé #Bientôt #Rouen
-
-> **Visuel :** logo de la proposition gagnante sur fond sombre
-
----
-
-## Publication n°6 — Nouvelle identité visuelle en cours
-
-> **Texte :**
-> 🎨 **Nous choisissons notre identité visuelle !**
-> 
-> En coulisses, on travaille sur notre image de groupe : logo, couleurs, site web, charte graphique…
-> 
-> 15 propositions ont été créées, et le vote bat son plein parmi les membres.
-> 
-> Bientôt, nous dévoilerons notre nouveau look — et un tout nouveau site web.
-> 
-> Restez connectés ! 🔥
-> 
-> #RiversRock #IdentitéVisuelle #Logo #Graphisme #Rock
-
-> **Visuel :** capture d'écran de la page de comparaison des propositions
-> `https://riversrock.fr/propositions/`
-
----
-
-## Publication n°7 — Planning répétitions
+## Publication n°5 — Planning répétitions
 
 > **Texte :**
 > 🥁 **Des répètes bien organisées**

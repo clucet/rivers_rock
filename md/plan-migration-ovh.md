@@ -1,7 +1,7 @@
 # Plan de migration — OVH VPS Value
 
 _Préparé avant réservation — Document de référence pour la migration_
-_Dernière mise à jour : 30 juin 2026_
+_Dernière mise à jour : 2 juillet 2026_
 
 ---
 
@@ -53,26 +53,23 @@ _Dernière mise à jour : 30 juin 2026_
 ```
 VPS OVH (Debian 12)
 ├── /var/www/
-│   └── riversrock/         ← Site statique riversrock.fr
-│       ├── index.html
-│       ├── 404.html
-│       ├── templates/
-│       ├── setlist/
-│       ├── epk/
-│       ├── planning/
-│       ├── propositions/
-│       │   ├── 02-rock-brut/
-│       │   └── vote/
-│       └── md/
+│   ├── riversrock/         ← Site statique riversrock.fr
+│   └── moodle/             ← Moodle (installation native, port 8090)
 │
-├── /home/dev/moodle-phaenna/ ← Moodle (Docker)
-│   └── docker-compose.yml
+├── /home/dev/
+│   ├── moodle-phaenna/     ← Moodle (Docker, backup)
+│   ├── nextcloud/          ← Nextcloud (Docker, port 9000) ✅
+│   ├── paperless/          ← Paperless-ngx (Docker, port 8000) ✅
+│   └── vaultwarden/        ← Vaultwarden (Docker, port 8082) ✅
 │
 ├── /etc/nginx/sites-available/
-│   ├── riversrock.fr       ← Sert les fichiers statiques
-│   └── moodle.phaenna-formation.fr ← Reverse proxy → localhost:8090
+│   ├── riversrock.fr           ← Site statique
+│   ├── moodle.phaenna-formation.fr  ← Reverse proxy → localhost:8090
+│   ├── nextcloud.phaenna-formation.fr  ← Reverse proxy → localhost:9000
+│   ├── docs.phaenna-formation.fr       ← Reverse proxy → localhost:8000
+│   └── vault.phaenna-formation.fr      ← Reverse proxy → localhost:8082
 │
-└── /etc/letsencrypt/       ← SSL (Certbot)
+└── /etc/letsencrypt/       ← SSL (Certbot, 5 certificats)
 ```
 
 ---
