@@ -35,6 +35,17 @@ riversrock.fr/
 
 **Hébergement :** OVH VPS-1 — [riversrock.fr](https://riversrock.fr/)
 
+## Cartes de set
+
+Jeu de 16 cartes format tarot (70 × 120 mm), recto/verso, pour tirer l'ordre du set en répétition :
+
+```bash
+python3 scripts/generate_cards.py          # PDF prêt à imprimer en duplex
+python3 scripts/generate_cards.py --test   # feuille de contrôle de l'alignement
+```
+
+PDF : `propositions/02-rock-brut/assets/pdf/cartes-set-rock-brut.pdf` — réglages d'impression dans [`md/impression-production.md`](md/impression-production.md).
+
 ## Réseaux
 
 - **YouTube** : [@RiversRockRouen](https://www.youtube.com/@RiversRockRouen)

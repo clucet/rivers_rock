@@ -146,11 +146,11 @@ def gen_setlist():
     cv.setLineWidth(2)
     cv.line(W / 2 - 60, H - 210, W / 2 + 60, H - 210)
 
-    card_w, card_h = 250, 74
+    card_w, card_h = 250, 58
     col_gap = (W - 2 * card_w) / 3
     col_c = [col_gap + card_w / 2, col_gap * 2 + card_w + card_w / 2]
-    row_pitch = 86
-    rows_top = 575
+    row_pitch = 64
+    rows_top = 590
 
     def uniform_size():
         longest = max(SETLIST, key=lambda x: len(x[0]))[0]
@@ -167,7 +167,7 @@ def gen_setlist():
     us = uniform_size()
 
     for idx, (artist, title) in enumerate(SETLIST):
-        col, row = idx // 6, idx % 6
+        col, row = idx // 8, idx % 8
         cx = col_c[col]
         cy = rows_top - row * row_pitch
         cl, cb = cx - card_w / 2, cy - card_h / 2
@@ -531,9 +531,9 @@ def gen_animated():
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rivers Rock — Rock Brut</title>
-<meta name="description" content="Rivers Rock — Rock Brut — Rivers Rock, groupe de reprises rock base a Rouen. Rock, pop-rock, inde et alternatif — 5 musiciens, 12 titres.">
+<meta name="description" content="Rivers Rock — Rock Brut — Rivers Rock, groupe de reprises rock base a Rouen. Rock, pop-rock, inde et alternatif — 5 musiciens, 16 titres.">
 <meta property="og:title" content="Rivers Rock — Rock Brut">
-<meta property="og:description" content="Rivers Rock — Rock Brut — Rivers Rock, groupe de reprises rock base a Rouen. Rock, pop-rock, inde et alternatif — 5 musiciens, 12 titres.">
+<meta property="og:description" content="Rivers Rock — Rock Brut — Rivers Rock, groupe de reprises rock base a Rouen. Rock, pop-rock, inde et alternatif — 5 musiciens, 16 titres.">
 <meta property="og:type" content="music.group">
 <meta property="og:url" content="https://riversrock.fr/propositions/02-rock-brut/">
 <meta name="twitter:card" content="summary">
@@ -562,8 +562,8 @@ svg{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:400p
 .text-sub{font-family:'Inter Tight',sans-serif;font-size:14px;fill:#fff;opacity:0;animation:fadeH .5s ease-out 2.4s forwards}
 @media(prefers-reduced-motion){*{animation:none!important;transition:none!important}}
 
-a:focus-visible{outline:2px solid var(--accent,#E85D3A);outline-offset:2px}
-button:focus-visible{outline:2px solid var(--accent,#E85D3A);outline-offset:2px}</style>
+a:focus-visible{outline:2px solid var(--accent,#FF3B00);outline-offset:2px}
+button:focus-visible{outline:2px solid var(--accent,#FF3B00);outline-offset:2px}</style>
 </head>
 <body>
 <canvas id="p"></canvas>
@@ -604,9 +604,9 @@ def gen_site():
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rivers Rock — Rock Brut</title>
-<meta name="description" content="Rivers Rock — Rock Brut — Rivers Rock, groupe de reprises rock base a Rouen. Rock, pop-rock, inde et alternatif — 5 musiciens, 12 titres.">
+<meta name="description" content="Rivers Rock — Rock Brut — Rivers Rock, groupe de reprises rock base a Rouen. Rock, pop-rock, inde et alternatif — 5 musiciens, 16 titres.">
 <meta property="og:title" content="Rivers Rock — Rock Brut">
-<meta property="og:description" content="Rivers Rock — Rock Brut — Rivers Rock, groupe de reprises rock base a Rouen. Rock, pop-rock, inde et alternatif — 5 musiciens, 12 titres.">
+<meta property="og:description" content="Rivers Rock — Rock Brut — Rivers Rock, groupe de reprises rock base a Rouen. Rock, pop-rock, inde et alternatif — 5 musiciens, 16 titres.">
 <meta property="og:type" content="music.group">
 <meta property="og:url" content="https://riversrock.fr/propositions/02-rock-brut/">
 <meta name="twitter:card" content="summary">
@@ -680,8 +680,8 @@ nav a:hover{color:var(--accent)}
 }
 @media(prefers-reduced-motion){*{animation:none!important;transition:none!important}}
 
-a:focus-visible{outline:2px solid var(--accent,#E85D3A);outline-offset:2px}
-button:focus-visible{outline:2px solid var(--accent,#E85D3A);outline-offset:2px}</style>
+a:focus-visible{outline:2px solid var(--accent,#FF3B00);outline-offset:2px}
+button:focus-visible{outline:2px solid var(--accent,#FF3B00);outline-offset:2px}</style>
 </head>
 <body>
 <div class="bg-grain"></div>
@@ -721,7 +721,7 @@ button:focus-visible{outline:2px solid var(--accent,#E85D3A);outline-offset:2px}
 <section id="concerts" class="section">
   <div class="band"></div>
   <h2>Concerts</h2>
-  <p>Contactez-nous pour programmer un concert. Notre setlist de 12 titres traverse les epoques.</p>
+  <p>Contactez-nous pour programmer un concert. Notre setlist de 16 titres traverse les epoques.</p>
   <div class="concerts-list"><li><span class="date">VEN 26 JUIN 2026</span><span class="lieu">Montigny · 19h30</span><span class="status">Concert</span></li></div>
   <div class="band"></div>
   <div style="margin-top:16px;border-radius:8px;overflow:hidden;max-width:400px;margin-left:auto;margin-right:auto"><img src="../../../images/IMG-20260620-WA0001.jpg" style="width:100%;height:auto;display:block;border-radius:8px" alt="Affiche"></div>
@@ -730,7 +730,7 @@ button:focus-visible{outline:2px solid var(--accent,#E85D3A);outline-offset:2px}
   <h2>Musique</h2>
   <p>Decouvrez Rivers Rock en action — extraits live et playlist a venir.</p>
   <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:4px;margin-top:16px">
-    <div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);border-radius:4px;font-family:sans-serif;font-size:16px;color:rgba(255,255,255,0.3)"><div style="text-align:center;padding:30px 20px;background:rgba(128,128,128,0.04);border-radius:8px"><p style="color:rgba(128,128,128,0.5);font-size:14px;margin-bottom:12px;font-family:sans-serif">Playlist musicale a venir</p><a href="https://www.youtube.com/@RiversRockRouen" target="_blank" style="display:inline-block;padding:10px 24px;border-radius:6px;background:var(--accent,#E85D3A);color:#fff;text-decoration:none;font-size:13px">Suivre sur YouTube</a></div></div>
+    <div style="position:absolute;top:0;left:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);border-radius:4px;font-family:sans-serif;font-size:16px;color:rgba(255,255,255,0.3)"><div style="text-align:center;padding:30px 20px;background:rgba(128,128,128,0.04);border-radius:8px"><p style="color:rgba(128,128,128,0.5);font-size:14px;margin-bottom:12px;font-family:sans-serif">Playlist musicale a venir</p><a href="https://www.youtube.com/@RiversRockRouen" target="_blank" style="display:inline-block;padding:10px 24px;border-radius:6px;background:var(--accent,#FF3B00);color:#fff;text-decoration:none;font-size:13px">Suivre sur YouTube</a></div></div>
   </div>
 </section>
 <section id="contact" class="section">
@@ -741,7 +741,7 @@ button:focus-visible{outline:2px solid var(--accent,#E85D3A);outline-offset:2px}
     <input type="text" name="nom" placeholder="Votre nom" required style="width:100%;padding:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.15);border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;font-size:14px">
     <input type="email" name="email" placeholder="Votre email" required style="width:100%;padding:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.15);border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;font-size:14px">
     <textarea name="message" placeholder="Votre message" required rows="3" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.15);border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;font-size:14px;resize:vertical"></textarea>
-    <button type="submit" style="width:100%;padding:10px;border:none;border-radius:6px;background:var(--accent, #E85D3A);color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">Envoyer</button>
+    <button type="submit" style="width:100%;padding:10px;border:none;border-radius:6px;background:var(--accent, #FF3B00);color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">Envoyer</button>
   </form><div class="links">
     <a href="https://www.instagram.com/riversrock_rouen" target="_blank">Instagram</a>
     <a href="https://www.facebook.com/RiversRockRouen" target="_blank">Facebook</a>

@@ -51,7 +51,7 @@ _Mis à jour le 1er juillet 2026 — Identité visuelle Rock Brut finalisée et 
 ## Publication n°3 — Setlist
 
 > **Texte :**
-> 📋 **Notre setlist — 12 titres qui dépotent**
+> 📋 **Notre setlist — 16 titres qui dépotent**
 > 
 > 🔥 NIAGARA — J'ai vu
 > 🔥 AC/DC — You shook me all night long

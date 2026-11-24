@@ -1,4 +1,4 @@
-const CACHE = 'rivers-rock-setlist-v1';
+const CACHE = 'rivers-rock-setlist-v2';
 const URLS = ['index.html', 'manifest.json'];
 
 self.addEventListener('install', e => {

@@ -77,7 +77,7 @@ def generate_print():
     cv.setFillColor(Color(0, 0, 0, alpha=0.3))
     cv.setFont("Montserrat", 7)
     cv.drawString(10, y_info, "T-shirt noir — Design B (poitrine)")
-    cv.drawString(10, y_info - 10, "Impression blanc + rouge #E85D3A")
+    cv.drawString(10, y_info - 10, "Impression blanc + orange #FF3B00")
     cv.drawString(10, y_info - 20, "Centrer à ~5 cm sous le col")
 
     save_with_crop_marks(cv, _, _, bleed)
@@ -92,7 +92,7 @@ def generate_mockup():
     NOIR = (20, 20, 22)
     GRIS_F = (35, 35, 38)
     BLANC_T = (255, 255, 255)
-    ACCENT_T = (232, 93, 58)
+    ACCENT_T = (255, 59, 0)
 
     cx, cy = mw / 2, 400
     tw, th = 700, 820

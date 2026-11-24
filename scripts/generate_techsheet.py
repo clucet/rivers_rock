@@ -15,7 +15,7 @@ OUTPUT = os.path.join(os.path.dirname(__file__), "..", "pdf", "t-shirt-techsheet
 
 BLEU_SEINE = HexColor("#1A3A5C")
 VERT_EAU = HexColor("#4A9B8E")
-ACCENT = HexColor("#E85D3A")
+ACCENT = HexColor("#FF3B00")
 BLANC = HexColor("#FFFFFF")
 
 pdfmetrics.registerFont(TTFont("BebasNeue", BEBAS_PATH))
@@ -60,7 +60,7 @@ cv.line(W / 2 - 100, H - 72, W / 2 + 100, H - 72)
 cv.setFont("Montserrat", 8)
 cv.drawString(30, H - 110, "Design : B (poitrine)")
 cv.drawString(30, H - 125, "T-shirt : noir")
-cv.drawString(30, H - 140, "Encres : blanc + rouge #E85D3A (≈ Pantone 172)")
+cv.drawString(30, H - 140, "Encres : blanc + orange #FF3B00 (≈ Pantone 172)")
 cv.drawString(30, H - 155, "Méthode : sérigraphie / flocage")
 cv.drawString(30, H - 170, "Placement : centré, ~5 cm sous le col")
 

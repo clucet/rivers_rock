@@ -14,7 +14,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 OUTPUT = os.path.join(os.path.dirname(__file__), "..", "pdf", "stage-plot.pdf")
 
 BLEU_SEINE = HexColor("#1A3A5C")
-ACCENT = HexColor("#E85D3A")
+ACCENT = HexColor("#FF3B00")
 NOIR = HexColor("#222222")
 GRIS = HexColor("#888888")
 BLANC = HexColor("#FFFFFF")

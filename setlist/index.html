@@ -6,19 +6,19 @@
 <title>Rivers Rock — Setlist</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0c;color:#e0e0e0;min-height:100svh;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
-header{position:sticky;top:0;padding:12px 16px 8px;background:#0a0a0c;border-bottom:1px solid rgba(255,255,255,0.06);z-index:10}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0A0A0A;color:#e0e0e0;min-height:100svh;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
+header{position:sticky;top:0;padding:12px 16px 8px;background:#0A0A0A;border-bottom:1px solid rgba(255,255,255,0.06);z-index:10}
 .header-row{display:flex;justify-content:space-between;align-items:center}
 h1{font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.timer{font-family:monospace;font-size:28px;font-weight:300;letter-spacing:2px;color:#E85D3A}
+.timer{font-family:monospace;font-size:28px;font-weight:300;letter-spacing:2px;color:#FF3B00}
 .progress-bar{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:8px;overflow:hidden}
-.progress-fill{height:100%;background:#E85D3A;border-radius:2px;transition:width .3s;width:0%}
+.progress-fill{height:100%;background:#FF3B00;border-radius:2px;transition:width .3s;width:0%}
 .stats{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.3);margin-top:4px}
 #list{flex:1;overflow-y:auto;padding:8px 0 100px}
 .song{display:flex;align-items:center;padding:10px 16px;gap:10px;border-bottom:1px solid rgba(255,255,255,0.03);transition:.15s;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.song:active{background:rgba(232,93,58,0.08)}
+.song:active{background:rgba(255,59,0,0.08)}
 .song.played{opacity:0.35}
-.song.playing{background:rgba(232,93,58,0.1);border-left:3px solid #E85D3A;padding-left:13px}
+.song.playing{background:rgba(255,59,0,0.1);border-left:3px solid #FF3B00;padding-left:13px}
 .num{font-size:12px;font-weight:600;color:rgba(255,255,255,0.2);width:24px;text-align:right;flex-shrink:0}
 .info{flex:1;min-width:0}
 .artist{font-size:15px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -29,12 +29,12 @@ h1{font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 .bpm{font-family:monospace}
 .lower{color:#4A9B8E;font-size:9px;text-transform:uppercase;letter-spacing:0.5px}
 .btn-play{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.1);background:transparent;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.btn-play:active{background:rgba(232,93,58,0.15);border-color:#E85D3A}
+.btn-play:active{background:rgba(255,59,0,0.15);border-color:#FF3B00}
 .song.played .btn-play{border-color:rgba(255,255,255,0.05);color:rgba(255,255,255,0.15)}
-.song.playing .btn-play{background:#E85D3A;border-color:#E85D3A}
-footer{position:fixed;bottom:0;width:100%;padding:10px 16px 20px;background:linear-gradient(transparent,#0a0a0c 40%);text-align:center;font-size:11px;color:rgba(255,255,255,0.15)}
-footer a{color:rgba(232,93,58,0.6);text-decoration:none}
-@media(prefers-color-scheme:light){body{background:#f5f5f0;color:#333}header{background:#f5f5f0;border-color:rgba(0,0,0,0.06)}.artist{color:#111}.btn-play{border-color:rgba(0,0,0,0.15)}.song.playing{background:rgba(232,93,58,0.06)}footer{background:linear-gradient(transparent,#f5f5f0 40%)}}
+.song.playing .btn-play{background:#FF3B00;border-color:#FF3B00}
+footer{position:fixed;bottom:0;width:100%;padding:10px 16px 20px;background:linear-gradient(transparent,#0A0A0A 40%);text-align:center;font-size:11px;color:rgba(255,255,255,0.15)}
+footer a{color:rgba(255,59,0,0.6);text-decoration:none}
+@media(prefers-color-scheme:light){body{background:#f5f5f0;color:#333}header{background:#f5f5f0;border-color:rgba(0,0,0,0.06)}.artist{color:#111}.btn-play{border-color:rgba(0,0,0,0.15)}.song.playing{background:rgba(255,59,0,0.06)}footer{background:linear-gradient(transparent,#f5f5f0 40%)}}
 </style>
 </head>
 <body>
@@ -45,8 +45,8 @@ footer a{color:rgba(232,93,58,0.6);text-decoration:none}
   </div>
   <div class="progress-bar"><div class="progress-fill" id="progress"></div></div>
   <div class="stats">
-    <span id="played">0/12 joues</span>
-    <span id="remaining">Reste: ~45:00</span>
+    <span id="played">0/16 joues</span>
+    <span id="remaining">Reste: ~53:30</span>
   </div>
 </header>
 <div id="list">
@@ -182,9 +182,53 @@ footer a{color:rgba(232,93,58,0.6);text-decoration:none}
     </div>
     <button class="btn-play" onclick="toggle(11)">▶</button>
   </div>
+<div class="song" data-idx="12">
+    <span class="num">13</span>
+    <div class="info">
+      <div class="artist">LENNY KRAVITZ</div>
+      <div class='title'>Fly Away</div>
+    </div>
+    <div class="meta">
+      <div class="bpm">160</div>
+    </div>
+    <button class="btn-play" onclick="toggle(12)">▶</button>
+  </div>
+<div class="song" data-idx="13">
+    <span class="num">14</span>
+    <div class="info">
+      <div class="artist">4 NON BLONDES</div>
+      <div class='title'>What's Up</div>
+    </div>
+    <div class="meta">
+      <div class="bpm">134</div>
+    </div>
+    <button class="btn-play" onclick="toggle(13)">▶</button>
+  </div>
+<div class="song" data-idx="14">
+    <span class="num">15</span>
+    <div class="info">
+      <div class="artist">THE KINKS</div>
+      <div class='title'>You Really Got Me</div>
+    </div>
+    <div class="meta">
+      <div class="bpm">138</div>
+    </div>
+    <button class="btn-play" onclick="toggle(14)">▶</button>
+  </div>
+<div class="song" data-idx="15">
+    <span class="num">16</span>
+    <div class="info">
+      <div class="artist">THE BEATLES</div>
+      <div class='title'>Love Me Do</div>
+    </div>
+    <div class="meta">
+      <div class="bpm">148</div>
+    </div>
+    <button class="btn-play" onclick="toggle(15)">▶</button>
+  </div>
 </div>
 <footer>
-  <span id="duration">Duree totale: ~45:00</span> &middot; <a href="https://riversrock.fr" target="_blank">Rivers Rock</a>
+  <span id="duration">Duree totale: ~53:30</span> &middot; <a href="https://riversrock.fr" target="_blank">Rivers Rock</a>
 </footer>
 <script>
 const songs = document.querySelectorAll('.song');
@@ -196,7 +240,7 @@ let startTime = null;
 let playedCount = 0;
 
 // Estimate durations from BPM (seconds = roughly 60/BPM * typical song length ~180 beats)
-const durations = [120, 120, 120, 135, 120, 120, 120, 120, 120, 122, 120, 120];
+const durations = [210, 210, 200, 230, 200, 180, 200, 180, 240, 120, 220, 230, 220, 290, 140, 140];
 
 function toggle(idx) {
   const s = songs[idx];
@@ -216,14 +260,14 @@ function toggle(idx) {
 }
 
 function updateStats() {
-  playedEl.textContent = playedCount + '/12 joues';
-  const pct = (playedCount / 12) * 100;
+  playedEl.textContent = playedCount + '/16 joues';
+  const pct = (playedCount / 16) * 100;
   progress.style.width = pct + '%';
   if (startTime) {
     const elapsed = Math.floor((Date.now() - startTime) / 1000);
     timer.textContent = formatTime(elapsed);
     let remaining = 0;
-    for (let i = 0; i < 12; i++) {
+    for (let i = 0; i < 16; i++) {
       if (!songs[i].classList.contains('played')) remaining += durations[i];
     }
     remainingEl.textContent = 'Reste: ' + formatTime(remaining);

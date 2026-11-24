@@ -23,9 +23,58 @@ _Analyse des options d'impression et de production des supports physiques._
 | Stickers (découpe) | ✅ (papier adhésif A4 ~15€) | Papier adhésif laser | ~8% |
 | T-shirt tech sheet (A4) | ✅ | 80 g/m² | ~3% |
 | Stage plot (A4 paysage) | ✅ | 80 g/m² | ~3% |
+| Cartes de set (tarot 70 × 120 mm) | ✅ | 160 g/m², recto-verso | ~15% |
 | Poster (A3) | ❌ Format trop grand | — | — |
 | Cartes de visite | ❌ Grammage insuffisant | — | — |
 | T-shirts / Mugs / Goodies | ❌ | Non textile | — |
+
+## Cartes de set — tarot 70 × 120 mm
+
+**Fichier :** `propositions/02-rock-brut/assets/pdf/cartes-set-rock-brut.pdf`
+
+- 16 cartes, 4 par feuille A4 (2 × 2), soit 4 feuilles recto-verso.
+- Recto : numéro, artiste, titre, BPM, transposition éventuelle.
+- Verso : paroles (lues dans `generate_lyrics.py`, complétées via `scripts/lyrics_extra.py`).
+- Repères de coupe autour de chaque carte, marge intérieure de 3 mm (pas de bord perdu).
+- Le PDF alterne automatiquement rectos et versos pour l'impression duplex.
+
+**Réglages Brother DCP-L3560CDW :**
+
+| Réglage | Valeur |
+|---------|--------|
+| Format | A4, portrait |
+| Mise à l'échelle | 100 % (aucun ajustement) |
+| Recto-verso | Bords longs (défaut) |
+| Papier | 160 g/m² (limite imprimante : 163 g/m²) |
+| Qualité | Normale ou Élevée |
+
+**Vérifier l'alignement avant de lancer les 4 feuilles :**
+
+```bash
+python3 scripts/generate_cards.py --test
+```
+
+Imprimer la feuille de test en duplex, découper grossièrement et vérifier que
+le dos de la carte A est bien derrière la carte A. Si les versos sont décalés
+ou à l'envers, relancer avec l'autre sens :
+
+```bash
+python3 scripts/generate_cards.py --binding short
+```
+
+Puis imprimer le jeu complet :
+
+```bash
+python3 scripts/generate_cards.py
+```
+
+**Découpe :** suivre les repères aux quatre coins, couper au cutter ou à la
+massicote. Pour un jeu plus rigide, imprimer sur 160 g/m² et glisser les cartes
+dans des pochettes à tarot, ou faire imprimer le PDF sur 300 g/m² en reprographie.
+
+**Paroles :** les 12 titres historiques sont déjà remplis. Pour les 4 nouveaux
+titres, compléter `scripts/lyrics_extra.py` (les paroles restent protégées par
+le droit d'auteur : n'imprimer que les textes autorisés).
 
 ## Production via famille (flocage textile, goodies)
 

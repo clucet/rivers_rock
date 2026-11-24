@@ -36,6 +36,14 @@ python3 scripts/render_animation.py --config rock-brut --render-scale 1.0
 python3 scripts/convert_to_cmyk.py --input propositions/02-rock-brut/assets/pdf/setlist-rock-brut.pdf --output propositions/02-rock-brut/assets/pdf/setlist-rock-brut-cmyk.pdf
 ```
 
+## Cartes de set (tarot 70 × 120 mm)
+
+```bash
+python3 scripts/generate_cards.py                 # duplex bords longs
+python3 scripts/generate_cards.py --binding short # si les versos sont décalés
+python3 scripts/generate_cards.py --test          # feuille de contrôle
+```
+
 ## Site racine
 
 ```bash

@@ -345,7 +345,7 @@ def gen_techsheet(cfg, out_dir):
     details = [
         f"Proposition : {cfg.name}",
         f"Logo : écusson / {cfg.tokens.get('badge_shape', 'circle')}",
-        f"Couleur impression : Blanc + {cfg.colors.get('accent', ('#E85D3A',))[0]}",
+        f"Couleur impression : Blanc + {cfg.colors.get('accent', ('#FF3B00',))[0]}",
         "Support : T-shirt noir 100% coton",
         "Placement : Centré poitrine, ~5 cm sous le col",
         "",
@@ -362,7 +362,7 @@ def gen_techsheet(cfg, out_dir):
         y -= 12
 
     cv.setFont("Montserrat", 7)
-    cv.drawString(60, y - 10, f"Réf Pantone : {cfg.colors.get('accent', ('#E85D3A',))[0]} ≈ Pantone 172")
+    cv.drawString(60, y - 10, f"Réf Pantone : {cfg.colors.get('accent', ('#FF3B00',))[0]} ≈ Pantone 172")
 
     save_with_crop_marks(cv, trim_w, trim_h, bleed)
     print(f"  Tech sheet → {path}")

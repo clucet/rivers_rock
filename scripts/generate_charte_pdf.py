@@ -96,7 +96,7 @@ def get_font_for_role(cfg):
 def draw_page_bg(cv, W, H, cfg):
     """Draw background and header/footer for each page."""
     bg_hex = cfg.get("blanc_casse", "#F5F5F0")
-    accent_hex = cfg.get("accent", "#E85D3A")
+    accent_hex = cfg.get("accent", "#FF3B00")
     try:
         bg = HexColor(bg_hex)
     except:
@@ -137,7 +137,7 @@ def generate_charte(cfg, dirname):
 
     # ── Page 1: Identity + Palette ──
     draw_page_bg(cv, W, H, cfg)
-    accent_hex = cfg.get("accent", "#E85D3A")
+    accent_hex = cfg.get("accent", "#FF3B00")
     try:
         cv.setFillColor(HexColor(accent_hex))
     except:

@@ -13,7 +13,7 @@ from reportlab.pdfbase.ttfonts import TTFont
 OUT_DIR = os.path.join(os.path.dirname(__file__), "..", "pdf", "lyrics")
 os.makedirs(OUT_DIR, exist_ok=True)
 
-ACCENT = HexColor("#E85D3A")
+ACCENT = HexColor("#FF3B00")
 BLEU = HexColor("#1A3A5C")
 NOIR = HexColor("#222222")
 

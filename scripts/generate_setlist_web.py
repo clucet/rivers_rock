@@ -8,7 +8,11 @@ from logoutils import BEBAS_PATH
 OUT = os.path.join(os.path.dirname(__file__), "..", "setlist")
 os.makedirs(OUT, exist_ok=True)
 
-from setlist_data import SETLIST_WEB as SETLIST, LOWER
+from setlist_data import SETLIST_WEB as SETLIST, LOWER, DURATIONS
+
+N = len(SETLIST)
+TOTAL_S = sum(DURATIONS.get((artist, title), 210) for _, artist, title, _ in SETLIST)
+TOTAL_LABEL = f"{TOTAL_S // 60:02d}:{TOTAL_S % 60:02d}"
 
 html = '''<!DOCTYPE html>
 <html lang="fr">
@@ -18,19 +22,19 @@ html = '''<!DOCTYPE html>
 <title>Rivers Rock — Setlist</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0a0a0c;color:#e0e0e0;min-height:100svh;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
-header{position:sticky;top:0;padding:12px 16px 8px;background:#0a0a0c;border-bottom:1px solid rgba(255,255,255,0.06);z-index:10}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#0A0A0A;color:#e0e0e0;min-height:100svh;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none}
+header{position:sticky;top:0;padding:12px 16px 8px;background:#0A0A0A;border-bottom:1px solid rgba(255,255,255,0.06);z-index:10}
 .header-row{display:flex;justify-content:space-between;align-items:center}
 h1{font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.timer{font-family:monospace;font-size:28px;font-weight:300;letter-spacing:2px;color:#E85D3A}
+.timer{font-family:monospace;font-size:28px;font-weight:300;letter-spacing:2px;color:#FF3B00}
 .progress-bar{height:3px;background:rgba(255,255,255,0.06);border-radius:2px;margin-top:8px;overflow:hidden}
-.progress-fill{height:100%;background:#E85D3A;border-radius:2px;transition:width .3s;width:0%}
+.progress-fill{height:100%;background:#FF3B00;border-radius:2px;transition:width .3s;width:0%}
 .stats{display:flex;justify-content:space-between;font-size:11px;color:rgba(255,255,255,0.3);margin-top:4px}
 #list{flex:1;overflow-y:auto;padding:8px 0 100px}
 .song{display:flex;align-items:center;padding:10px 16px;gap:10px;border-bottom:1px solid rgba(255,255,255,0.03);transition:.15s;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.song:active{background:rgba(232,93,58,0.08)}
+.song:active{background:rgba(255,59,0,0.08)}
 .song.played{opacity:0.35}
-.song.playing{background:rgba(232,93,58,0.1);border-left:3px solid #E85D3A;padding-left:13px}
+.song.playing{background:rgba(255,59,0,0.1);border-left:3px solid #FF3B00;padding-left:13px}
 .num{font-size:12px;font-weight:600;color:rgba(255,255,255,0.2);width:24px;text-align:right;flex-shrink:0}
 .info{flex:1;min-width:0}
 .artist{font-size:15px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -41,12 +45,12 @@ h1{font-size:18px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
 .bpm{font-family:monospace}
 .lower{color:#4A9B8E;font-size:9px;text-transform:uppercase;letter-spacing:0.5px}
 .btn-play{width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(255,255,255,0.1);background:transparent;color:#fff;font-size:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:.15s;cursor:pointer;-webkit-tap-highlight-color:transparent}
-.btn-play:active{background:rgba(232,93,58,0.15);border-color:#E85D3A}
+.btn-play:active{background:rgba(255,59,0,0.15);border-color:#FF3B00}
 .song.played .btn-play{border-color:rgba(255,255,255,0.05);color:rgba(255,255,255,0.15)}
-.song.playing .btn-play{background:#E85D3A;border-color:#E85D3A}
-footer{position:fixed;bottom:0;width:100%;padding:10px 16px 20px;background:linear-gradient(transparent,#0a0a0c 40%);text-align:center;font-size:11px;color:rgba(255,255,255,0.15)}
-footer a{color:rgba(232,93,58,0.6);text-decoration:none}
-@media(prefers-color-scheme:light){body{background:#f5f5f0;color:#333}header{background:#f5f5f0;border-color:rgba(0,0,0,0.06)}.artist{color:#111}.btn-play{border-color:rgba(0,0,0,0.15)}.song.playing{background:rgba(232,93,58,0.06)}footer{background:linear-gradient(transparent,#f5f5f0 40%)}}
+.song.playing .btn-play{background:#FF3B00;border-color:#FF3B00}
+footer{position:fixed;bottom:0;width:100%;padding:10px 16px 20px;background:linear-gradient(transparent,#0A0A0A 40%);text-align:center;font-size:11px;color:rgba(255,255,255,0.15)}
+footer a{color:rgba(255,59,0,0.6);text-decoration:none}
+@media(prefers-color-scheme:light){body{background:#f5f5f0;color:#333}header{background:#f5f5f0;border-color:rgba(0,0,0,0.06)}.artist{color:#111}.btn-play{border-color:rgba(0,0,0,0.15)}.song.playing{background:rgba(255,59,0,0.06)}footer{background:linear-gradient(transparent,#f5f5f0 40%)}}
 </style>
 </head>
 <body>
@@ -93,7 +97,7 @@ let startTime = null;
 let playedCount = 0;
 
 // Estimate durations from BPM (seconds = roughly 60/BPM * typical song length ~180 beats)
-const durations = ''' + str([max(120, int(180 * 60 / bpm)) for _, _, _, bpm in SETLIST]) + ''';
+const durations = ''' + str([DURATIONS.get((artist, title), 210) for _, artist, title, _ in SETLIST]) + ''';
 
 function toggle(idx) {
   const s = songs[idx];
@@ -145,6 +149,14 @@ setInterval(() => {
 </html>'''
 
 path = os.path.join(OUT, "index.html")
+
+html = html.replace("0/12 joues", f"0/{N} joues")
+html = html.replace("Reste: ~45:00", f"Reste: ~{TOTAL_LABEL}")
+html = html.replace("Duree totale: ~45:00", f"Duree totale: ~{TOTAL_LABEL}")
+html = html.replace("playedCount + '/12 joues'", f"playedCount + '/{N} joues'")
+html = html.replace("(playedCount / 12)", f"(playedCount / {N})")
+html = html.replace("for (let i = 0; i < 12; i++)", f"for (let i = 0; i < {N}; i++)")
+
 with open(path, "w") as f:
     f.write(html)
 print(f"Setlist interactive → {path}")
