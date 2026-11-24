@@ -175,7 +175,7 @@ Tutoiement sur les réseaux, vouvoiement institutionnel dans l'EPK.
 ### Cartes de set — `cartes-set-rock-brut.pdf`
 
 - 16 cartes format tarot **70 × 120 mm**, 4 par feuille A4, recto-verso.
-- **Recto** : numéro, artiste, titre, BPM, mention « ½ ton en dessous » le cas échéant.
+- **Recto** : numéro, artiste, titre, BPM, mention « 1 ton en dessous » le cas échéant.
 - **Verso** : paroles de la chanson.
 - Repères de coupe, marge de sécurité 3 mm, aucun bord perdu.
 - Versos imposés automatiquement selon le sens du duplex (`--binding long|short`).

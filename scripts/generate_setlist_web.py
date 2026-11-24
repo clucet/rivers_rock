@@ -68,7 +68,7 @@ footer a{color:rgba(255,59,0,0.6);text-decoration:none}
 <div id="list">
 '''
 for i, (num, artist, title, bpm) in enumerate(SETLIST):
-    lowered = " <span class='lower'>1/2 ton</span>" if i in LOWER else ""
+    lowered = " <span class='lower'>1 ton</span>" if i in LOWER else ""
     title_html = f"<div class='title'>{title}</div>" if title else ""
     html += f'''<div class="song" data-idx="{i}">
     <span class="num">{num}</span>

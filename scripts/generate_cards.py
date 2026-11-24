@@ -344,7 +344,7 @@ def draw_front(cv, x, y, card, total):
         cv.rect(bx, by, bw, bh, stroke=0, fill=1)
         cv.setFillColor(NOIR)
         cv.setFont(FONT_DATA, 6)
-        cv.drawCentredString(CARD_W / 2, by + 2.1 * mm, "½ TON EN DESSOUS")
+        cv.drawCentredString(CARD_W / 2, by + 2.1 * mm, "1 TON EN DESSOUS")
 
     # Pied
     cv.setFillColor(Color(1, 1, 1, alpha=0.3))

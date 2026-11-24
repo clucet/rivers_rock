@@ -61,4 +61,4 @@ DURATIONS = {
 
 
 GREEN_INDICES = {0, 3, 6}
-LOWER = {6, 10}
+LOWER = {0, 3, 6}  # J'ai vu, Where is my mind, Today : un ton en dessous
