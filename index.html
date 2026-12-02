@@ -3,15 +3,60 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Rivers Rock — Rock Brut</title>
-<meta name="description" content="Rivers Rock — Rock Brut — Rivers Rock, groupe de reprises rock base a Rouen. Rock, pop-rock, inde et alternatif — 5 musiciens, 16 titres.">
-<meta property="og:title" content="Rivers Rock — Rock Brut">
-<meta property="og:description" content="Rivers Rock — Rock Brut — Rivers Rock, groupe de reprises rock base a Rouen. Rock, pop-rock, inde et alternatif — 5 musiciens, 16 titres.">
+<title>Rivers Rock — Groupe de reprises rock à Rouen</title>
+<meta name="description" content="Groupe rouennais de reprises rock, pop-rock et indé formé en 2024 : 5 musiciens, 16 titres, concerts en Normandie.">
+<meta property="og:title" content="Rivers Rock — Groupe de reprises rock à Rouen">
+<meta property="og:description" content="Groupe rouennais de reprises rock, pop-rock et indé formé en 2024 : 5 musiciens, 16 titres, concerts en Normandie.">
 <meta property="og:type" content="music.group">
-<meta property="og:url" content="https://riversrock.fr/propositions/02-rock-brut/">
+<meta property="og:url" content="https://riversrock.fr/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Rivers Rock — Rock Brut">
-<link rel="preload" href="assets/logo.svg" as="image" type="image/svg+xml">
+<meta name="twitter:title" content="Rivers Rock — Groupe de reprises rock à Rouen">
+<meta name="twitter:description" content="Groupe rouennais de reprises rock formé en 2024 : 5 musiciens, 16 titres, concerts en Normandie.">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "@id": "https://riversrock.fr/#musicgroup",
+  "name": "Rivers Rock",
+  "alternateName": "Rivers Rock Rouen",
+  "description": "Groupe rouennais de reprises rock, pop-rock et indé, formé en 2024. Cinq musiciens, 16 titres, concerts en Normandie.",
+  "disambiguatingDescription": "Groupe musical de Rouen fondé en 2024, sans lien avec un artiste solo.",
+  "foundingDate": "2024",
+  "genre": ["Rock", "Pop rock", "Indie rock", "Reprises"],
+  "url": "https://riversrock.fr/",
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Normandie",
+    "containedInPlace": {
+      "@type": "City",
+      "name": "Rouen",
+      "containedInPlace": { "@type": "Country", "name": "France" }
+    }
+  },
+  "locationCreated": {
+    "@type": "Place",
+    "name": "Rouen",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Rouen",
+      "addressRegion": "Normandie",
+      "addressCountry": "FR"
+    }
+  },
+  "member": [
+    { "@type": "Person", "name": "Rosaria" },
+    { "@type": "Person", "name": "Christophe" },
+    { "@type": "Person", "name": "Nicolas" },
+    { "@type": "Person", "name": "David" },
+    { "@type": "Person", "name": "Virginie" }
+  ],
+  "sameAs": [
+    "https://www.facebook.com/people/Rivers-Rock-Rouen/61591462405873/",
+    "https://www.instagram.com/riversrockrouen2026",
+    "https://www.youtube.com/@RiversRockRouen"
+  ]
+}
+</script>
 <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAAXNSR0IArs4c6QAAAONJREFUWEft1r0NgzAQBeD/FYyAWIAJYAQKOkZgBEZgBDoWYARGYAQK4khBtuWf+CJFJMqV3vfpneMEAf4PQAiAEAChIyA6AqIj4D8AlNJ3rfU2TdNr2/dfPn+PcRzBmga01gBQSgEAtVaMMQAAay0A5JyL53meIYQAAJxzAECTJAHGGADUWk3T3QFKKQDAWosxxhCCz/N8TdP0zvN83/u+xBjfi8Jrreb7PgC01ng8Hk3TfI/j+AFCSvmZpunVdd0r5/ytlPoqpV5KKRBCAEBKCQApJQCEENbaW84Z5pz3AFrrb845zjkjhAAAnHMQQvjvfQFCCOGHEEIIIRBC+I/vB0RPRM90HYzWAAAAAElFTkSuQmCC">
 <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@300;400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
@@ -27,24 +72,27 @@ nav .logo-small{display:flex;align-items:center;gap:10px;text-decoration:none;co
 nav .logo-small span{font-family:'Anton',sans-serif;font-size:16px;letter-spacing:2px;text-transform:uppercase}
 nav a{color:rgba(255,255,255,0.6);text-decoration:none;font-size:12px;font-weight:400;letter-spacing:1px;text-transform:uppercase;padding:6px 14px;transition:.2s}
 nav a:hover{color:var(--accent)}
-.hero{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:100px 24px 60px}
-.hero .logo-animated{width:600px;height:600px;margin-bottom:12px;position:relative}
+.hero{position:relative;z-index:1;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:clamp(48px,7vh,100px) 24px 48px}
+.hero .logo-animated{width:min(600px,52vh,90vw);aspect-ratio:1;height:auto;margin-bottom:12px;position:relative}
 .hero .logo-animated svg{width:100%;height:100%;overflow:visible}
+@media(max-height:700px){.hero{justify-content:flex-start;padding-top:56px}.hero .logo-animated{width:min(300px,48vh)}}
 .hero canvas{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
-@keyframes drawHex{0%{stroke-dashoffset:400;transform:scale(0)}60%{transform:scale(1.15)}100%{stroke-dashoffset:0;transform:scale(1)}}
-@keyframes fadeH{to{opacity:1}}
-@keyframes shake{0%{transform:translateX(0)}20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}100%{transform:translateX(0)}}
-@keyframes clapLeft{0%{opacity:0;transform:translateX(-40px)}100%{opacity:1;transform:translateX(0)}}
-@keyframes clapRight{0%{opacity:0;transform:translateX(40px)}100%{opacity:1;transform:translateX(0)}}
-.hex{fill:none;stroke:#FF3B00;stroke-width:4;stroke-dasharray:400;stroke-dashoffset:400;animation:drawHex .6s cubic-bezier(0.34,1.56,0.64,1) .3s forwards}
-.hex-inner{fill:none;stroke:#fff;stroke-width:2.5;opacity:0;animation:fadeH .2s ease-out 1.0s forwards}
-.shake{animation:shake .3s ease-out 1.1s forwards}
-.rr-left{font-family:'Anton',sans-serif;font-size:50px;fill:#fff;opacity:0}
-.rr-right{font-family:'Anton',sans-serif;font-size:50px;fill:#fff;opacity:0}
-.lR1{animation:clapLeft .4s cubic-bezier(0.34,1.56,0.64,1) 1.4s forwards}
-.lR2{animation:clapRight .4s cubic-bezier(0.34,1.56,0.64,1) 1.55s forwards}
-.chev{fill:none;stroke:rgba(255,59,0,0.3);stroke-width:2;stroke-linecap:round;opacity:0;animation:fadeH .3s ease-out 1.9s forwards}
-.chev2{fill:none;stroke:rgba(255,59,0,0.15);stroke-width:1.5;opacity:0;animation:fadeH .4s ease-out 2.1s forwards}
+@keyframes drawHex{0%{stroke-dashoffset:100;transform:scale(.85)}18%{stroke-dashoffset:0;transform:scale(1.12)}24%,100%{stroke-dashoffset:0;transform:scale(1)}}
+@keyframes fadeInner{0%,16%{opacity:0}26%,100%{opacity:1}}
+@keyframes clapLeft{0%,26%{opacity:0;transform:translateX(-40px)}40%,100%{opacity:1;transform:translateX(0)}}
+@keyframes clapRight{0%,28%{opacity:0;transform:translateX(40px)}42%,100%{opacity:1;transform:translateX(0)}}
+@keyframes shake{0%,40%,100%{transform:translateX(0)}44%{transform:translateX(-5px)}48%{transform:translateX(5px)}52%{transform:translateX(-3px)}56%{transform:translateX(3px)}60%{transform:translateX(0)}}
+@keyframes fadeChev1{0%,46%{opacity:0}56%,100%{opacity:1}}
+@keyframes fadeChev2{0%,50%{opacity:0}60%,100%{opacity:1}}
+.hex{fill:none;stroke:#FF3B00;stroke-width:4;stroke-dasharray:100;stroke-dashoffset:0;transform-box:fill-box;transform-origin:center;animation:drawHex 3s ease-out infinite}
+.hex-inner{fill:none;stroke:#fff;stroke-width:2.5;opacity:1;animation:fadeInner 3s ease-out infinite}
+.shake{transform-box:fill-box;transform-origin:center;animation:shake 3s ease-out infinite}
+.rr-left{font-family:'Anton',sans-serif;font-size:50px;fill:#fff;opacity:1}
+.rr-right{font-family:'Anton',sans-serif;font-size:50px;fill:#fff;opacity:1}
+.lR1{transform-box:fill-box;transform-origin:center;animation:clapLeft 3s cubic-bezier(0.34,1.56,0.64,1) infinite}
+.lR2{transform-box:fill-box;transform-origin:center;animation:clapRight 3s cubic-bezier(0.34,1.56,0.64,1) infinite}
+.chev{fill:none;stroke:rgba(255,59,0,0.3);stroke-width:2;stroke-linecap:round;opacity:1;animation:fadeChev1 3s ease-out infinite}
+.chev2{fill:none;stroke:rgba(255,59,0,0.15);stroke-width:1.5;opacity:1;animation:fadeChev2 3s ease-out infinite}
 .hero h1{font-family:'Anton',sans-serif;font-size:clamp(42px,10vw,72px);letter-spacing:3px;color:var(--blanc);text-transform:uppercase;margin-bottom:4px}
 .hero .tagline{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--blanc);letter-spacing:2px;text-transform:uppercase;margin-bottom:24px;opacity:0.6}
 .hero p{font-size:14px;line-height:1.7;color:rgba(255,255,255,0.6);max-width:500px}
@@ -92,7 +140,16 @@ nav a:hover{color:var(--accent)}
   .member-card{flex:0 0 140px}
   .section{padding:40px 12px}
 }
-@media(prefers-reduced-motion){*{animation:none!important;transition:none!important}}
+@media(prefers-reduced-motion){
+  *{animation:none!important;transition:none!important}
+  .hex{animation:drawHex 3s ease-out infinite!important}
+  .hex-inner{animation:fadeInner 3s ease-out infinite!important}
+  .shake{animation:shake 3s ease-out infinite!important}
+  .lR1{animation:clapLeft 3s cubic-bezier(0.34,1.56,0.64,1) infinite!important}
+  .lR2{animation:clapRight 3s cubic-bezier(0.34,1.56,0.64,1) infinite!important}
+  .chev{animation:fadeChev1 3s ease-out infinite!important}
+  .chev2{animation:fadeChev2 3s ease-out infinite!important}
+}
 
 a:focus-visible{outline:2px solid var(--accent,#FF3B00);outline-offset:2px}
 button:focus-visible{outline:2px solid var(--accent,#FF3B00);outline-offset:2px}</style>
@@ -113,7 +170,7 @@ button:focus-visible{outline:2px solid var(--accent,#FF3B00);outline-offset:2px}
   <canvas id="hp"></canvas>
   <div class="logo-animated">
     <svg viewBox="-200 -200 400 400" width="600" height="600">
-      <polyline class="hex" points="0,-80 69.3,-40 69.3,40 0,80 -69.3,40 -69.3,-40"/>
+      <polyline class="hex" pathLength="100" points="0,-80 69.3,-40 69.3,40 0,80 -69.3,40 -69.3,-40"/>
       <g class="shake">
         <polygon class="hex-inner" points="0,-60 52,-30 52,30 0,60 -52,30 -52,-30"/>
       </g>
@@ -155,16 +212,17 @@ button:focus-visible{outline:2px solid var(--accent,#FF3B00);outline-offset:2px}
 </section>
 <section id="contact" class="section">
   <h2>Contact</h2>
-  <div class="contact-info"><p>Pour toute demande :</p><a class="email" href="mailto:contact@riversrock.fr">contact@riversrock.fr</a></div>
+  <div class="contact-info"><p>Pour toute demande :</p><a class="email" href="mailto:riversrockrouen@gmail.com">riversrockrouen@gmail.com</a></div>
   
-  <form action="https://formsubmit.co/contact@riversrock.fr" method="POST" enctype="text/plain" style="max-width:400px;margin:20px auto">
+  <form action="/contact" method="POST" style="max-width:400px;margin:20px auto">
+    <input type="text" name="_website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="text" name="nom" placeholder="Votre nom" required style="width:100%;padding:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;font-size:14px">
     <input type="email" name="email" placeholder="Votre email" required style="width:100%;padding:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;font-size:14px">
     <textarea name="message" placeholder="Votre message" required rows="3" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;font-size:14px;resize:vertical"></textarea>
     <button type="submit" style="width:100%;padding:10px;border:none;background:var(--accent, #FF3B00);color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">Envoyer</button>
   </form><div class="links">
-    <a href="https://www.instagram.com/riversrock_rouen" target="_blank">Instagram</a>
-    <a href="https://www.facebook.com/RiversRockRouen" target="_blank">Facebook</a>
+    <a href="https://www.facebook.com/people/Rivers-Rock-Rouen/61591462405873/" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/riversrockrouen2026" target="_blank">Instagram</a>
     <a href="https://www.youtube.com/@RiversRockRouen" target="_blank">YouTube</a>
   </div>
 </section>

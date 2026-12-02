@@ -1,6 +1,6 @@
 # Rivers Rock — Administration
 
-_Version 1.2 — Rock Brut (proposition élue)_
+_Version 1.3 — Rock Brut (proposition élue)_
 
 ## Stack technique
 
@@ -80,10 +80,39 @@ python3 scripts/render_animation.py --config rock-brut --render-scale 0.5
 
 | Plateforme | Identifiant | Statut |
 |------------|-------------|--------|
-| Gmail | riversrock_rouen@gmail.com / `!LeGroupe76140@` | ✅ |
+| Gmail | riversrockrouen@gmail.com (mot de passe dans Vaultwarden) | ✅ |
 | YouTube | @RiversRockRouen | ✅ |
-| Facebook | Rivers Rock Rouen | ✅ |
-| Instagram | @riversrockrouen | 🔴 Désactivé (appel en cours) |
+| Facebook | [Rivers Rock Rouen](https://www.facebook.com/people/Rivers-Rock-Rouen/61591462405873/) | ✅ |
+| Instagram | @riversrockrouen2026 | ✅ Actif |
+
+## Messages de contact
+
+Formulaire public : `POST /contact` (SQLite locale, sans e-mail).
+Administration : **http://100.120.36.30:8766/admin** — tailnet uniquement.
+Accès rapide : tuile « Rivers Rock — Admin » sur le Homer d’Argos
+(`http://100.114.213.127:8084`).
+
+| Action | Effet |
+|--------|-------|
+| Traité / Spam | change le statut |
+| Supprimer | met en corbeille (réversible) |
+| Restaurer / Supprimer définitivement | depuis la corbeille |
+| Bloquer | ignore les prochains envois de l’empreinte IP |
+| Tout le spam vers la corbeille | action groupée |
+| Vider la corbeille | action groupée, irréversible |
+
+La corbeille est purgée automatiquement après 30 jours. Service :
+`riversrock-contact` (voir `documentations/ACCES_PHAENNA.md`).
+
+Purge manuelle sur le serveur :
+
+```bash
+sudo -u riversrock python3 /opt/riversrock-contact/app.py --purge-trash
+```
+
+**Sauvegarde** : quotidienne à 04:15 UTC dans `/opt/backups/riversrock-contact`
+(gzip `600`, rétention 30 jours, `PRAGMA integrity_check`). Journaux rotés
+quotidiennement (`/etc/logrotate.d/riversrock-contact`, 30 jours).
 
 ## URLs
 

@@ -133,7 +133,7 @@ def gen_businesscard(cfg, out_dir):
         cv.setFillColor(Color(1, 1, 1, alpha=0.4))
         cv.setFont("Anton", 6)
         cv.drawString(32 * mm, H / 2 - 6, "Reprises rock — Rouen")
-        cv.drawString(32 * mm, H / 2 - 13, "riversrock_rouen@gmail.com")
+        cv.drawString(32 * mm, H / 2 - 13, "riversrockrouen@gmail.com")
     elif cfg.name in ("Ponts & Lumiere", "Fluid Wave"):
         c1 = HexColor("#0D1B2A" if cfg.name == "Ponts & Lumiere" else "#1A4A3A")
         c2 = HexColor("#1B263B" if cfg.name == "Ponts & Lumiere" else "#4A9B8E")
@@ -150,7 +150,7 @@ def gen_businesscard(cfg, out_dir):
         cv.drawString(38 * mm, H / 2 + 8, "RIVERS ROCK")
         cv.setFont("Montserrat", 7)
         cv.drawString(38 * mm, H / 2 - 8, "Reprises rock — Rouen")
-        cv.drawString(38 * mm, H / 2 - 18, "riversrock_rouen@gmail.com")
+        cv.drawString(38 * mm, H / 2 - 18, "riversrockrouen@gmail.com")
     else:
         c1, c2 = cfg.rl("bleu_seine"), cfg.rl("vert_eau")
         for i in range(60):
@@ -166,7 +166,7 @@ def gen_businesscard(cfg, out_dir):
         cv.drawString(38 * mm, H / 2 + 8, "RIVERS ROCK")
         cv.setFont("Montserrat", 7)
         cv.drawString(38 * mm, H / 2 - 8, "Reprises rock — Rouen")
-        cv.drawString(38 * mm, H / 2 - 18, "riversrock_rouen@gmail.com")
+        cv.drawString(38 * mm, H / 2 - 18, "riversrockrouen@gmail.com")
 
     save_with_crop_marks(cv, trim_w, trim_h, bleed)
     print(f"  Business card → {path}")
@@ -274,7 +274,7 @@ def gen_stageplot(cfg, out_dir):
     cv.setFont("BebasNeue", 22)
     cv.drawString(100, H - 50, "RIVERS ROCK — Stage Plot")
     cv.setFont("Montserrat", 10)
-    cv.drawString(100, H - 70, "Contact: riversrock_rouen@gmail.com")
+    cv.drawString(100, H - 70, "Contact: riversrockrouen@gmail.com")
 
     sx, sy = 80, H - 200
     sw, sh = W - 160, 240

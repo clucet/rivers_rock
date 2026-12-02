@@ -63,10 +63,10 @@
 
 ### 📋 À faire
 - [x] Création comptes réseaux — Gmail + YouTube + Instagram + Facebook faits
-  - Gmail : `riversrock_rouen@gmail.com`
+  - Gmail : `riversrockrouen@gmail.com`
   - YouTube : `@RiversRockRouen`
-  - Instagram : `@riversrock_rouen` — 🔴 désactivé (appel en cours, secours `@riversrock_rouen`)
-  - Facebook : `Rivers Rock Rouen`
+  - Instagram : `@riversrockrouen2026` — ✅ actif (suspendu puis rétabli le 02/12/2026)
+  - Facebook : [Rivers Rock Rouen](https://www.facebook.com/people/Rivers-Rock-Rouen/61591462405873/)
 - [ ] Publier les 5 posts de lancement sur Facebook — brouillons prêts dans `propositions/drafts/publications-facebook.md`
 - [ ] Merchandising (t-shirts)
 - [ ] Session photo promo du groupe
@@ -500,21 +500,21 @@ qrcode>=8.0
 ### ✅ Gmail — Créé
 | Champ | Valeur |
 |-------|--------|
-| **Adresse** | `riversrock_rouen@gmail.com` |
-| **Mot de passe** | `!LeGroupe76140@` |
+| **Adresse** | `riversrockrouen@gmail.com` |
+| **Mot de passe** | `dans Vaultwarden` |
 
 ### ✅ YouTube — Créé
 | Champ | Valeur |
 |-------|--------|
 | **Chaîne** | Rivers Rock Rouen |
 | **Handle** | `@RiversRockRouen` |
-| **Email lié** | `riversrock_rouen@gmail.com` |
+| **Email lié** | `riversrockrouen@gmail.com` |
 
 ### 📋 À créer
 | Plateforme | Nom prévu | Avatar |
 |------------|-----------|--------|
-| Instagram | `@riversrock_rouen` | `propositions/03-scene-vintage/assets/templates/avatar.png` |
-| Facebook | `Rivers Rock Rouen` | `propositions/03-scene-vintage/assets/templates/avatar.png` |
+| Instagram | `@riversrock_rouen` | `templates/avatar.png` |
+| Facebook | `Rivers Rock Rouen` | `templates/avatar.png` |
 
 ### Guide (étape restante)
 
@@ -661,7 +661,7 @@ Analyse comparative des 4 propositions (Originale, Fluid Wave, Rock Brut, Scène
 | 24/06/2026 | Refonte logoutils.py : import palette, _resolve_font générique, constantes rétro-compatibles depuis DEFAULT_CFG | opencode |
 | 24/06/2026 | Migration de 9 générateurs + 2 propositions vers palette.py (suppression de toutes les couleurs en dur, HexColor → CFG.rl(), tuples → CFG.pil()) | opencode |
 | 24/06/2026 | Création generate.py + 12 assets pour proposition 00-originale (config BASE) et 03-scene-vintage (config SCENE_VINTAGE) — chaque proposition a désormais ses propres assets isolés | opencode |
-| 24/06/2026 | Mise à jour comptes réels : Gmail `riversrock_rouen@gmail.com`, YouTube `@RiversRockRouen` — mise à jour site + toutes propositions + suivi | opencode |
+| 24/06/2026 | Mise à jour comptes réels : Gmail `riversrockrouen@gmail.com`, YouTube `@RiversRockRouen` — mise à jour site + toutes propositions + suivi | opencode |
 | 24/06/2026 | **Refonte identitaire FLUID_WAVE** : nouveau logo vague seule, palette vert profond + ambre, fonts Playfair Display + Nunito, badges ronds, vagues Bézier, grain 3% | opencode |
 | 24/06/2026 | **Refonte identitaire ROCK_BRUT** : nouveau logo hexagone + RR, palette noir + orange `#FF3B00`, fonts Anton + Inter Tight + JetBrains Mono, badges pictogram, chevrons, grain 10% | opencode |
 | 24/06/2026 | Système ACTIVE config : `palette.ACTIVE` + `set_active()` + `scripts/generate_all.py --config <name>` — les générateurs principaux (`scripts/`) et `site/` basculent entre les 4 chartes (scene-vintage, fluid-wave, rock-brut, originale) | opencode |

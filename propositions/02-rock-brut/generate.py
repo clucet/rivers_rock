@@ -259,7 +259,7 @@ def gen_poster():
 
     cv.setFillColor(Color(0, 0, 0, alpha=0.5))
     cv.setFont("InterTight", 14)
-    cv.drawCentredString(W / 2, H - 340, "riversrock_rouen@gmail.com")
+    cv.drawCentredString(W / 2, H - 340, "riversrockrouen@gmail.com")
 
     cv.setStrokeColor(ACCENT)
     cv.setLineWidth(3)
@@ -301,7 +301,7 @@ def gen_flyer():
         cv.drawCentredString(cx, oy + FH - 140, "CONTACT")
         cv.setFillColor(Color(1, 1, 1, alpha=0.6))
         cv.setFont("InterTight", 8)
-        cv.drawCentredString(cx, oy + FH - 170, "riversrock_rouen@gmail.com")
+        cv.drawCentredString(cx, oy + FH - 170, "riversrockrouen@gmail.com")
 
     def draw_verso(cv, ox, oy):
         cv.setFillColor(NOIR)
@@ -328,7 +328,7 @@ def gen_flyer():
         cv.drawCentredString(cx, y - 6, "Contactez-nous pour programmer un concert")
         cv.setFillColor(Color(1, 1, 1, alpha=0.35))
         cv.setFont("JetBrainsMono", 7)
-        cv.drawCentredString(cx, y - 22, "@riversrock_rouen — riversrock_rouen@gmail.com")
+        cv.drawCentredString(cx, y - 22, "@riversrockrouen2026 — riversrockrouen@gmail.com")
 
     for page in range(2):
         for row in range(2):
@@ -385,9 +385,9 @@ def gen_social():
     th = bbox[3] - bbox[1]
     draw.text((qx + (qs - tw) / 2, qy + (qs - th) / 2), "QR", fill=NOIR_PIL, font=font_inter)
 
-    bbox = draw.textbbox((0, 0), "@riversrock_rouen", font=font_tag)
+    bbox = draw.textbbox((0, 0), "@riversrockrouen2026", font=font_tag)
     tw = bbox[2] - bbox[0]
-    draw.text(((w - tw) / 2, 850), "@riversrock_rouen", fill=(150, 150, 150), font=font_tag)
+    draw.text(((w - tw) / 2, 850), "@riversrockrouen2026", fill=(150, 150, 150), font=font_tag)
 
     img = pillow_grain_overlay(img, 0.10, seed=10)
     img.save(os.path.join(TMPL, "instagram-post.png"))
@@ -413,9 +413,9 @@ def gen_social():
     tw = bbox[2] - bbox[0]
     draw.text(((w - tw) / 2, 830), "Montigny · 19h30", fill=BLANC_PIL, font=font_inter)
 
-    bbox = draw.textbbox((0, 0), "@riversrock_rouen", font=font_tag)
+    bbox = draw.textbbox((0, 0), "@riversrockrouen2026", font=font_tag)
     tw = bbox[2] - bbox[0]
-    draw.text(((w - tw) / 2, 1750), "@riversrock_rouen", fill=(150, 150, 150), font=font_tag)
+    draw.text(((w - tw) / 2, 1750), "@riversrockrouen2026", fill=(150, 150, 150), font=font_tag)
 
     img = pillow_grain_overlay(img, 0.10, seed=20)
     img.save(os.path.join(TMPL, "instagram-story.png"))
@@ -735,16 +735,17 @@ button:focus-visible{outline:2px solid var(--accent,#FF3B00);outline-offset:2px}
 </section>
 <section id="contact" class="section">
   <h2>Contact</h2>
-  <div class="contact-info"><p>Pour toute demande :</p><a class="email" href="mailto:riversrock_rouen@gmail.com">riversrock_rouen@gmail.com</a></div>
+  <div class="contact-info"><p>Pour toute demande :</p><a class="email" href="mailto:riversrockrouen@gmail.com">riversrockrouen@gmail.com</a></div>
   
-  <form action="https://formsubmit.co/riversrock_rouen@gmail.com" method="POST" enctype="text/plain" style="max-width:400px;margin:20px auto">
+  <form action="/contact" method="POST" style="max-width:400px;margin:20px auto">
+    <input type="text" name="_website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <input type="text" name="nom" placeholder="Votre nom" required style="width:100%;padding:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.15);border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;font-size:14px">
     <input type="email" name="email" placeholder="Votre email" required style="width:100%;padding:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.15);border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;font-size:14px">
     <textarea name="message" placeholder="Votre message" required rows="3" style="width:100%;padding:10px;margin-bottom:8px;border:1px solid rgba(255,255,255,0.15);border-radius:6px;background:rgba(255,255,255,0.05);color:#fff;font-family:inherit;font-size:14px;resize:vertical"></textarea>
     <button type="submit" style="width:100%;padding:10px;border:none;border-radius:6px;background:var(--accent, #FF3B00);color:#fff;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer">Envoyer</button>
   </form><div class="links">
-    <a href="https://www.instagram.com/riversrock_rouen" target="_blank">Instagram</a>
-    <a href="https://www.facebook.com/RiversRockRouen" target="_blank">Facebook</a>
+    <a href="https://www.facebook.com/people/Rivers-Rock-Rouen/61591462405873/" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/riversrockrouen2026" target="_blank">Instagram</a>
     <a href="https://www.youtube.com/@RiversRockRouen" target="_blank">YouTube</a>
   </div>
 </section>

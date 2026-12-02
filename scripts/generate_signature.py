@@ -18,7 +18,7 @@ GRIS_F = (100, 100, 100)
 NOIR = (10, 10, 10)
 
 W, H = 600, 200
-GROUP_EMAIL = "riversrock_rouen@gmail.com"
+GROUP_EMAIL = "riversrockrouen@gmail.com"
 
 MEMBRES = [
     {"nom": "David DIAS",         "email": "dias.david77@gmail.com",         "fichier": "email-signature-david.png"},

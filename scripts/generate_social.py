@@ -33,7 +33,7 @@ def generate_post():
     draw.text(((w - (bbox2[2] - bbox2[0])) / 2, 480), "REPRISES ROCK — ROUEN", fill=ORANGE, font=font_sub)
 
     font_tag = ImageFont.truetype(ANTON_PATH, 18)
-    tag = "@riversrock_rouen"
+    tag = "@riversrockrouen2026"
     bbox3 = draw.textbbox((0, 0), tag, font=font_tag)
     draw.text(((w - (bbox3[2] - bbox3[0])) / 2, 1000), tag, fill=GRIS, font=font_tag)
 
@@ -59,7 +59,7 @@ def generate_story():
     draw.text(((w - (bbox2[2] - bbox2[0])) / 2, 700), "REPRISES ROCK — ROUEN", fill=ORANGE, font=font_sub)
 
     font_tag = ImageFont.truetype(ANTON_PATH, 22)
-    tag = "@riversrock_rouen"
+    tag = "@riversrockrouen2026"
     bbox3 = draw.textbbox((0, 0), tag, font=font_tag)
     draw.text(((w - (bbox3[2] - bbox3[0])) / 2, 1800), tag, fill=GRIS, font=font_tag)
 

@@ -3,7 +3,7 @@
 
 import math, os, urllib.request, random
 from reportlab.lib.colors import HexColor, Color
-from PIL import Image, ImageFont, ImageDraw
+from PIL import Image, ImageFont, ImageDraw, ImageChops
 
 from palette import BASE, SCENE_VINTAGE, FLUID_WAVE, ROCK_BRUT, font_filename
 from palette import PONTS_LUMIERE, NEON_NIGHTS, SABLE_BRONZE, NORDIK, GRUNGE, JAZZ_CLUB
@@ -269,7 +269,7 @@ def pillow_monogramme_rr(draw, cx, cy, scale=1.0, color=None):
 
 
 def pillow_grain_overlay(img, intensity=0.05, seed=None):
-    """Add film grain texture to a PIL image."""
+    """Add subtle film grain without washing out the image."""
     if seed is not None:
         random.seed(seed)
     w, h = img.size
@@ -277,8 +277,9 @@ def pillow_grain_overlay(img, intensity=0.05, seed=None):
     pixels = grain.load()
     for y in range(h):
         for x in range(w):
-            pixels[x, y] = int(random.gauss(128, 128 * intensity))
-    return Image.composite(img, Image.new("RGB", (w, h), (128, 128, 128)), grain)
+            pixels[x, y] = max(0, min(255, int(random.gauss(128, 128 * intensity))))
+    noise = Image.merge("RGB", (grain, grain, grain))
+    return ImageChops.add(img.convert("RGB"), noise, scale=1.0, offset=-128)
 
 
 def reportlab_crest_vintage(cv, cx, cy, scale=1.0):

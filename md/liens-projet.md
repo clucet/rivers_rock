@@ -20,9 +20,9 @@ _Mis à jour le 30 juin 2026_
 | Plateforme | Lien |
 |------------|------|
 | **YouTube** | [@RiversRockRouen](https://www.youtube.com/@RiversRockRouen) |
-| **Facebook** | [Rivers Rock Rouen](https://www.facebook.com/RiversRockRouen) |
-| **Instagram** | @riversrockrouen (désactivé) |
-| **Contact** | riversrock_rouen@gmail.com |
+| **Facebook** | [Rivers Rock Rouen](https://www.facebook.com/people/Rivers-Rock-Rouen/61591462405873/) |
+| **Instagram** | [@riversrockrouen2026](https://www.instagram.com/riversrockrouen2026) |
+| **Contact** | riversrockrouen@gmail.com |
 
 ## Code source
 

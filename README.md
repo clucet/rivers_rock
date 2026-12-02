@@ -37,18 +37,27 @@ riversrock.fr/
 
 ## Cartes de set
 
-Jeu de 16 cartes format tarot (70 × 120 mm), recto/verso, pour tirer l'ordre du set en répétition :
+Jeu de 16 cartes **100 × 141 mm (≈ A6)**, recto/verso, pour tirer l'ordre du set en répétition. 4 cartes par feuille A4 avec **5 mm de marge** : la zone non imprimable du Brother (4,2 mm) ne rogne plus les bords et le recto/verso se superpose. Les refrains répétés sont abrégés via `LYRICS_SHORT` dans `scripts/lyrics_extra.py`, ce qui maintient le dos des cartes entre 6 et 7,5 pt.
 
 ```bash
 python3 scripts/generate_cards.py          # PDF prêt à imprimer en duplex
 python3 scripts/generate_cards.py --test   # feuille de contrôle de l'alignement
 ```
 
-PDF : `propositions/02-rock-brut/assets/pdf/cartes-set-rock-brut.pdf` — réglages d'impression dans [`md/impression-production.md`](md/impression-production.md).
+PDF : `propositions/02-rock-brut/assets/pdf/cartes-set-4up.pdf` — réglages d'impression dans [`md/impression-production.md`](md/impression-production.md).
+
+## Visuels Instagram
+
+Templates statiques (`templates/instagram-post.png`, `instagram-story.png`) et versions animées (`instagram-post-anime.mp4`, `instagram-reel-anime.mp4`, `instagram-story-anime.mp4`), en 1080 × 1080 et 1080 × 1920. Textes des publications dans [`md/publications-instagram.md`](md/publications-instagram.md).
+
+```bash
+python3 scripts/generate_social.py         # PNG statiques
+python3 scripts/generate_social_motion.py  # MP4 animés (post 4 s, story 6 s)
+```
 
 ## Réseaux
 
 - **YouTube** : [@RiversRockRouen](https://www.youtube.com/@RiversRockRouen)
-- **Facebook** : [Rivers Rock Rouen](https://www.facebook.com/RiversRockRouen)
-- **Instagram** : @riversrockrouen (appel en cours)
-- **Contact** : riversrock_rouen@gmail.com
+- **Facebook** : [Rivers Rock Rouen](https://www.facebook.com/people/Rivers-Rock-Rouen/61591462405873/)
+- **Instagram** : [@riversrockrouen2026](https://www.instagram.com/riversrockrouen2026)
+- **Contact** : riversrockrouen@gmail.com

@@ -45,7 +45,7 @@ cv.drawString(30 * mm, H - 20.5 * mm, "Reprises rock — Rouen")
 
 cv.setFillColor(BLANC)
 cv.setFont("Anton", 7)
-cv.drawString(30 * mm, H - 32 * mm, "riversrock_rouen@gmail.com")
+cv.drawString(30 * mm, H - 32 * mm, "riversrockrouen@gmail.com")
 
 cv.setFillColor(ORANGE)
 cv.setFont("Anton", 6)

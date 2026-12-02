@@ -1,5 +1,7 @@
 # Publications Facebook — Rivers Rock Rouen
 
+**Page :** [Rivers Rock Rouen](https://www.facebook.com/people/Rivers-Rock-Rouen/61591462405873/)
+
 _Mis à jour le 1er juillet 2026 — Identité visuelle Rock Brut finalisée et en ligne._
 
 ---
@@ -19,11 +21,11 @@ _Mis à jour le 1er juillet 2026 — Identité visuelle Rock Brut finalisée et 
 > Prochaines dates à venir — suivez-nous pour ne rien rater !
 > 
 > 📧 contact@riversrock.fr
-> 📷 @riversrock_rouen
+> 📷 @riversrockrouen2026
 > 
 > #RiversRock #Rouen #NouveauGroupe #ReprisesRock #RockNormandie
 
-> **Visuel :** bannière Facebook Rock Brut — `propositions/02-rock-brut/assets/templates/facebook-banner.png`
+> **Visuel :** bannière Facebook Rock Brut — `templates/facebook-banner.png`
 
 ---
 
@@ -93,11 +95,11 @@ _Mis à jour le 1er juillet 2026 — Identité visuelle Rock Brut finalisée et 
 > 
 > Contactez-nous pour un devis :
 > 📧 contact@riversrock.fr
-> 📷 @riversrock_rouen
+> 📷 @riversrockrouen2026
 > 
 > #RiversRock #Booking #GroupeNormandie #Concert76 #MusiqueLive
 
-> **Visuel :** `propositions/02-rock-brut/assets/templates/facebook-banner.png`
+> **Visuel :** `templates/facebook-banner.png`
 
 ---
 
