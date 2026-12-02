@@ -188,7 +188,8 @@ Tutoiement sur les réseaux, vouvoiement institutionnel dans l'EPK.
 |---------|--------|-------|
 | `instagram-post.png` | 1080 × 1080 | Post carré |
 | `instagram-story.png` | 1080 × 1920 | Story |
-| `facebook-banner.png` | 1640 × 624 | Bannière page |
+| `facebook-banner.png` | 1640 × 624 | Bannière page (upload Facebook) |
+| `facebook-cover-851x315.png` | 851 × 315 | Couverture affichée (desktop) |
 | `youtube-banner.png` | 2560 × 1440 | Bannière chaîne |
 | `avatar.png`, `avatar-transparent.png` | 500 × 500 | Profils |
 | `monogramme-rr.png` | 500 × 500 | Favicon, watermark |

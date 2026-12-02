@@ -119,7 +119,10 @@ Commande :
 > (`sameAs` + pied de page) et dans l’EPK.
 
 **Ressources prêtes :** photo de profil `templates/avatar.png` (500 × 500),
-couverture `templates/facebook-banner.png` (1640 × 624).
+couverture `templates/facebook-banner.png` (1640 × 624, à uploader) et
+`templates/facebook-cover-851x315.png` (851 × 315, rendu desktop). Le logo, le
+titre et le sous-titre tiennent dans la zone centrale 640 × 360, donc rien
+n’est rogné sur mobile.
 
 ---
 
