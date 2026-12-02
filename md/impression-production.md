@@ -23,19 +23,20 @@ _Analyse des options d'impression et de production des supports physiques._
 | Stickers (découpe) | ✅ (papier adhésif A4 ~15€) | Papier adhésif laser | ~8% |
 | T-shirt tech sheet (A4) | ✅ | 80 g/m² | ~3% |
 | Stage plot (A4 paysage) | ✅ | 80 g/m² | ~3% |
-| Cartes de set (tarot 70 × 120 mm) | ✅ | 160 g/m², recto-verso | ~15% |
+| Cartes de set (100 × 141 mm, 4 par A4) | ✅ | 160 g/m², recto-verso | ~15% |
 | Poster (A3) | ❌ Format trop grand | — | — |
 | Cartes de visite | ❌ Grammage insuffisant | — | — |
 | T-shirts / Mugs / Goodies | ❌ | Non textile | — |
 
-## Cartes de set — tarot 70 × 120 mm
+## Cartes de set — 4 × 100 × 141 mm par A4
 
-**Fichier :** `propositions/02-rock-brut/assets/pdf/cartes-set-rock-brut.pdf`
+**Fichier :** `propositions/02-rock-brut/assets/pdf/cartes-set-4up.pdf`
 
-- 16 cartes, 4 par feuille A4 (2 × 2), soit 4 feuilles recto-verso.
+- 16 cartes, 4 par feuille A4 (2 × 2), soit 4 feuilles recto-verso. Chaque carte mesure 100 × 141 mm (≈ A6) et la grille est centrée avec **5 mm de marge latérale** (7,5 mm en haut et en bas).
+- Cette marge est indispensable : une A6 exacte (105 × 148 mm) remplit toute l'A4, or le Brother a une zone non imprimable de **4,2 mm par bord** (mesurée 5 / 4 mm sur une impression réelle). Les bords étaient donc rognés et, au retournement duplex, le verso se décalait d'environ 1 mm. Avec 5 mm de marge, tout le contenu reste dans la zone imprimable et le recto/verso se superpose (écart mesuré < 0,1 mm).
 - Recto : numéro, artiste, titre, BPM, transposition éventuelle.
-- Verso : paroles (lues dans `generate_lyrics.py`, complétées via `scripts/lyrics_extra.py`).
-- Repères de coupe autour de chaque carte, marge intérieure de 3 mm (pas de bord perdu).
+- Verso : paroles (lues dans `generate_lyrics.py`, complétées via `scripts/lyrics_extra.py`). Les passages répétitifs de `Fly Away`, `What's Up` et `Voyage, voyage` utilisent `LYRICS_SHORT` (refrains transcrits une seule fois + mention « Reprise ») : police maintenue entre **6 et 7,5 pt** au lieu de 3,5–5,75 pt.
+- Découpe : couper à 5 mm des bords gauche/droite et 7,5 mm en haut/bas, puis au milieu de la feuille. Les repères de coupe sont visibles dans la marge haut/bas ; sur les côtés, se fier aux 5 mm mesurés depuis le bord du papier.
 - Le PDF alterne automatiquement rectos et versos pour l'impression duplex.
 
 **Réglages Brother DCP-L3560CDW :**
@@ -72,9 +73,11 @@ python3 scripts/generate_cards.py
 massicote. Pour un jeu plus rigide, imprimer sur 160 g/m² et glisser les cartes
 dans des pochettes à tarot, ou faire imprimer le PDF sur 300 g/m² en reprographie.
 
-**Paroles :** les 12 titres historiques sont déjà remplis. Pour les 4 nouveaux
-titres, compléter `scripts/lyrics_extra.py` (les paroles restent protégées par
-le droit d'auteur : n'imprimer que les textes autorisés).
+**Paroles :** les 16 titres sont renseignés. Les 4 titres ajoutés depuis la
+rentrée sont dans `LYRICS_EXTRA`, avec une version abrégée dans `LYRICS_SHORT`
+pour `Fly Away` et `What's Up` ; `Voyage, voyage` est abrégé depuis
+`generate_lyrics.py`. Les paroles restent protégées par le droit d'auteur :
+n'imprimer que les textes autorisés.
 
 ## Production via famille (flocage textile, goodies)
 

@@ -225,3 +225,161 @@ LYRICS_EXTRA = {
         "Whoa, love me do",
     ],
 }
+
+
+# Versions abrégées utilisées par generate_cards.py (format A6).
+# Les refrains et passages répétés ne sont transcrits qu'une fois ; les
+# indications « Reprise » remplacent les répétitions. Les lignes conservées
+# sont celles des sources ci-dessus, sans ajout de paroles.
+LYRICS_SHORT = {
+    "Fly Away": [
+        (
+            "Couplet 1",
+            [
+                "I wish that I could fly",
+                "Into the sky",
+                "So very high",
+                "Just like a dragonfly",
+                "I'd fly above the trees",
+                "Over the seas in all degrees",
+                "To anywhere I please, oh",
+            ],
+        ),
+        (
+            "Refrain",
+            [
+                "I want to get away",
+                "I want to fly away",
+                "Yeah, yeah, yeah",
+            ],
+        ),
+        (
+            "Pont",
+            [
+                "Let's go and see the stars",
+                "The Milky Way or even Mars",
+                "Where it could just be ours",
+                "Let's fade into the sun",
+                "Let your spirit fly",
+                "Where we are one",
+                "Just for a little fun",
+            ],
+        ),
+        ("Reprise", ["Refrain chanté une deuxième fois (voir ci-dessus)."]),
+        (
+            "Final",
+            [
+                "I got to get away (get away, get away)",
+                "Girl, I got to get away (get away, get away)",
+                "Oh, oh, oh yeah",
+                "Yeah, yeah, yeah, yeah, yeah",
+            ],
+        ),
+    ],
+    "What's Up": [
+        (
+            "Couplet 1",
+            [
+                "25 years and my life is still",
+                "I'm trying to get up that great big hill",
+                "Of hope for a destination",
+                "I realized quickly when I knew I should",
+                "That the world was made",
+                "up of this brotherhood of man",
+                "for whatever that means",
+            ],
+        ),
+        (
+            "Couplet 2",
+            [
+                "And so I cry sometimes",
+                "when I'm lying in bed",
+                "Just to get it all out what's in my head",
+                "and I, I'm feeling a little peculiar",
+            ],
+        ),
+        (
+            "Couplet 3",
+            [
+                "And so I wake in the",
+                "morning and I step outside",
+                "And I take a deep breath",
+                "and I get real high",
+                "And I scream from the top of my lungs",
+                "What's goin' on",
+            ],
+        ),
+        (
+            "Refrain",
+            [
+                "hey yeah yeah heh eh hey yeah eh",
+                "I said hey what's goin' on",
+                "and I say",
+                "hey yeah yeah heh eh hey yeah eh",
+                "I said hey what's goin' on",
+            ],
+        ),
+        (
+            "Pont",
+            [
+                "And I try",
+                "oh my god do I try",
+                "I try all the time in this institution",
+                "And I pray",
+                "oh my god do I pray",
+                "I pray every single day for a revolution",
+            ],
+        ),
+        ("Reprise", ["Refrain final identique (voir ci-dessus)."]),
+    ],
+    "Voyage, voyage": [
+        (
+            "Couplet 1",
+            [
+                "Au-dessus des vieux volcans",
+                "Glisse tes ailes sous le tapis du vent",
+                "Voyage, voyage",
+                "Éternellement",
+                "De nuages en marécages",
+                "De vent d'Espagne en pluie d'équateur",
+                "Voyage, voyage",
+                "Vole dans les hauteurs",
+            ],
+        ),
+        (
+            "Pré-refrain",
+            [
+                "Au-dessus des capitales",
+                "Des idées fatales",
+                "Regarde l'océan",
+            ],
+        ),
+        (
+            "Refrain",
+            [
+                "Voyage, voyage",
+                "Plus loin que la nuit et le jour",
+                "Voyage",
+                "Dans l'espace inouï de l'amour",
+                "Voyage, voyage",
+                "Sur l'eau sacrée d'un fleuve indien",
+                "Voyage",
+                "Et jamais ne reviens",
+            ],
+        ),
+        (
+            "Couplet 2",
+            [
+                "Sur le Gange ou l'Amazone",
+                "Chez les Blacks, chez les Sikhs, chez les Jaunes",
+                "Voyage, voyage",
+                "Dans tout le royaume",
+                "Sur les dunes du Sahara",
+                "Des îles Fidji au Fuji-yama",
+                "Voyage, voyage",
+                "Ne t'arrête pas",
+            ],
+        ),
+        ("Reprise", ["Pré-refrain et refrain identiques (voir ci-dessus)."]),
+    ],
+}

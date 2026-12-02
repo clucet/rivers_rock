@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Cartes de set Rivers Rock — format tarot 70 × 120 mm.
+"""Cartes de set Rivers Rock — 4 cartes de 100 × 141 mm par feuille A4.
 
 Recto : numéro, artiste, titre, BPM, transposition.
-Verso : paroles de la chanson.
-Impression A4 recto-verso, 4 cartes par feuille (2 × 2).
+Verso : paroles de la chanson, abrégées pour les textes répétitifs.
+Impression A4 recto-verso, 2 × 2 cartes, marges de 5 mm (zone imprimable du
+Brother DCP-L3560CDW : 4,2 mm par bord). Les cartes ne touchent plus les bords
+de la feuille : le retournement recto/verso ne décale plus l'impression.
 
 Usage :
     python3 scripts/generate_cards.py                 # duplex bords longs
@@ -42,7 +44,7 @@ from setlist_data import LOWER, SETLIST_WEB
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUTPUT = os.path.join(
-    HERE, "..", "propositions", "02-rock-brut", "assets", "pdf", "cartes-set-rock-brut.pdf"
+    HERE, "..", "propositions", "02-rock-brut", "assets", "pdf", "cartes-set-4up.pdf"
 )
 
 # ── Identité visuelle ────────────────────────────────────────────────────────
@@ -54,10 +56,13 @@ GRIS = CFG.rl("gris_acier")
 
 # ── Géométrie ────────────────────────────────────────────────────────────────
 
-CARD_W, CARD_H = 70 * mm, 120 * mm
+# 4 cartes 100 × 141 mm (≈ A6) par A4, avec 5 mm de marge de chaque côté :
+# la zone non imprimable du Brother (4,2 mm) ne rogne plus les cartes et le
+# retournement recto/verso reste aligné.
+CARD_W, CARD_H = 100 * mm, 141 * mm
 PAGE_W, PAGE_H = A4
 COLS, ROWS = 2, 2
-GAP_X, GAP_Y = 8 * mm, 8 * mm
+GAP_X, GAP_Y = 0, 0
 MARGIN_X = (PAGE_W - (COLS * CARD_W + (COLS - 1) * GAP_X)) / 2
 MARGIN_Y = (PAGE_H - (ROWS * CARD_H + (ROWS - 1) * GAP_Y)) / 2
 
@@ -109,7 +114,9 @@ def load_extra_lyrics():
     spec = importlib.util.spec_from_file_location("lyrics_extra", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return getattr(module, "LYRICS_EXTRA", {})
+    extra = dict(getattr(module, "LYRICS_EXTRA", {}))
+    extra.update(getattr(module, "LYRICS_SHORT", {}))  # versions abrégées prioritaires
+    return extra
 
 
 def build_lyrics_map():
@@ -508,7 +515,7 @@ def generate(output, binding="long", test=False):
     cv = canvas.Canvas(output, pagesize=A4)
     cv.setTitle("Rivers Rock — Cartes de set")
     cv.setAuthor("Rivers Rock")
-    cv.setSubject("Cartes tarot 70 × 120 mm — recto/verso")
+    cv.setSubject("Cartes 100 × 141 mm, 4 par A4, marges 5 mm — recto/verso — paroles abrégées")
 
     total = len(cards)
     sheets = math.ceil(total / 4)
@@ -524,7 +531,9 @@ def generate(output, binding="long", test=False):
             x, y = slot_origin(col, row)
             draw_front(cv, x, y, cards[index], total)
             draw_cut_marks(cv, x, y)
-        draw_sheet_label(cv, f"Feuille {sheet + 1}/{sheets} — RECTOS — Rivers Rock · cartes de set")
+        # A6 exact : aucune marge pour l'étiquette sans recouvrir une carte.
+        if GAP_X or GAP_Y:
+            draw_sheet_label(cv, f"Feuille {sheet + 1}/{sheets} — RECTOS — Rivers Rock · cartes de set")
         cv.showPage()
 
         # Versos
@@ -539,10 +548,11 @@ def generate(output, binding="long", test=False):
             x, y = slot_origin(back_col, back_row)
             draw_back(cv, x, y, cards[index], total, cards[index]["lyrics"], rotation)
             draw_cut_marks(cv, x, y)
-        draw_sheet_label(
-            cv,
-            f"Feuille {sheet + 1}/{sheets} — VERSOS ({'bords longs' if binding == 'long' else 'bords courts'}) — Rivers Rock",
-        )
+        if GAP_X or GAP_Y:
+            draw_sheet_label(
+                cv,
+                f"Feuille {sheet + 1}/{sheets} — VERSOS ({'bords longs' if binding == 'long' else 'bords courts'}) — Rivers Rock",
+            )
         cv.showPage()
 
     cv.save()
