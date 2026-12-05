@@ -562,6 +562,10 @@ if __name__ == "__main__":
 
     print("Génération des pages d'aperçu...")
     for cfg, dirname in PROPS:
+        prop_dir = os.path.join(OUT_DIR, dirname)
+        if not os.path.isdir(prop_dir):
+            print(f"  {dirname} : absent, ignoré")
+            continue
         print(f"  {dirname} : {cfg.name}")
         generate_preview(cfg, dirname)
 
