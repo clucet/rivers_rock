@@ -60,47 +60,42 @@ deviennent plus fragiles. Cible recommandée :
 - Ne pas réutiliser le même numéro qu’un compte déjà désactivé pour vérifier un
   nouveau compte.
 
-### Ligne mobile dédiée — piste eSIM (relevé du 02/12/2026)
+### Ligne mobile dédiée — Orange (ouverte le 04/12/2026)
 
-Objectif : un numéro réel, français, pas un numéro virtuel/VoIP, sur une
-deuxième ligne eSIM, pour l’association uniquement (2FA Instagram/Google,
-appels et SMS de contact).
+Objectif : un numéro réel, français, pas un numéro virtuel/VoIP, dédié à
+l’association (2FA Instagram/Google, appels et SMS de contact).
 
-| Offre | Prix | Data / appels | eSIM | Remarques |
-|-------|------|---------------|------|-----------|
-| **Free Forfait 2€ + Booster 1 Go** | **2 €/mois** | 1 Go, appels illimités en France, SMS/MMS illimités | Oui, 10 € une fois | Opérateur de réseau (MNO), prix stable après la 1ʳᵉ année, sans engagement |
-| B&YOU 1 Go | 1,99 €/mois | 1 Go, appels/SMS illimités | Annoncée | 5G en option +3 €/mois ; offre petite série, disponibilité à confirmer au panier |
-| Lebara 50 Go | 6,99 €/mois | 50 Go, appels/SMS illimités | Oui, gratuite | MVNO, prépayé 30 jours |
-| Lyca Mobile 60 Go | 7,99 €/mois | 60 Go, appels/SMS illimités | Oui, gratuite | MVNO, prépayé 30 jours |
-| RED by SFR 40 Go | 9,99 €/mois | 40 Go, appels/SMS illimités | Oui | Promo, sans engagement |
+**Ligne ouverte :** **Orange — 2 h d’appels + 1,1 Go, 2 €/mois** (à confirmer
+sur la facture). Le forfait suffit pour les SMS de vérification et les appels
+courts ; le Go sert de secours, pas de data principale.
 
-**Choix retenu : Free Forfait 2€ avec le Booster 1 Go (0 €/mois) et une
-eSIM.** C’est le moins cher au total (34 € la première année, 24 €/an ensuite),
-c’est un opérateur de réseau et non un MVNO, le prix ne bouge pas après un an,
-et les SMS de vérification y sont fiables. Le Booster 1 Go ajoute 1 Go et les
-appels illimités sans changer le prix. Pas besoin de data pour cette ligne :
-le Go inclus sert uniquement de secours.
+#### À vérifier et régulariser
 
-Téléphone : **Samsung Galaxy Z Fold6**, compatible eSIM + nano-SIM en
-simultané. Vérifier dans *Paramètres → À propos du téléphone* que la référence
-est bien européenne (`SM-F956B`) : les variantes Hong Kong / Taïwan / Chine
-(`SM-F9560`) n’ont pas d’eSIM.
+- [ ] **Titulaire** : la ligne est-elle au nom de l’association Rivers Rock ou
+      d’une personne physique ? Si elle est au nom d’un membre, écrire une
+      convention de mise à disposition (le numéro reste affecté à
+      l’association) et prévoir le transfert au nom de l’association après le
+      RNA.
+- [ ] **Prix après promotion** : noter la durée de l’offre à 2 €/mois et le
+      tarif ensuite ; vérifier l’engagement et les frais de mise en service.
+- [ ] **SMS** : vérifier que les SMS entrants sont gratuits et que les SMS
+      sortants sont inclus ou facturés à un prix acceptable (2FA).
+- [ ] **eSIM ou SIM physique** : si eSIM, vérifier la compatibilité du
+      Samsung Galaxy Z Fold6 (`SM-F956B`) ; sinon, garder la SIM dans un
+      emplacement secondaire.
+- [ ] **Facture et contrat** : classer dans le dossier association (`600`), au
+      nom du titulaire ; le numéro et l’identifiant client vont dans
+      Vaultwarden, jamais dans ce fichier public.
+- [ ] **Test** : appel entrant, SMS entrant, SMS sortant, data.
+- [ ] **2FA** : ajouter le numéro au compte Instagram et au compte Google de
+      l’association, valider le SMS, activer la 2FA TOTP, puis seulement
+      retirer l’ancien numéro personnel. Garder les codes de secours dans
+      Vaultwarden.
+- [ ] **Comptabilité** : conserver les factures ; si la ligne est au nom d’une
+      personne, l’association la rembourse sur justificatif après le RNA.
 
-Commande :
-
-- [ ] Souscrire sur `free.fr` → Forfait 2€, en choisissant le format **eSIM**
-      (10 € une fois) et le **Booster 1 Go** (0 €/mois).
-- [ ] Titulaire : association Rivers Rock, email `riversrockrouen@gmail.com`,
-      IBAN de l’association si disponible.
-- [ ] Activer l’eSIM depuis l’Espace Abonné → *Ma SIM* → *Ma eSIM*, scanner le
-      QR code depuis un autre écran.
-- [ ] Nommer la ligne « Rivers Rock », la garder en SIM secondaire (data et
-      voix par défaut sur la ligne perso), changer le PIN `1234`.
-- [ ] Tester un appel entrant et un SMS entrant depuis le numéro perso.
-- [ ] Ajouter le numéro à Instagram, valider le SMS, activer la 2FA TOTP, puis
-      retirer l’ancien numéro personnel.
-- [ ] Noter le numéro et l’identifiant Free dans Vaultwarden (jamais dans ce
-      fichier).
+> Le comparatif Free / B&YOU / Lebara / Lyca / RED du 02/12/2026 est obsolète :
+> la ligne a finalement été ouverte chez Orange.
 
 ---
 
