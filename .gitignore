@@ -1,0 +1,9 @@
+archive/
+scripts/__pycache__/
+.DS_Store
+*.pyc
+__pycache__/
+propositions/*/assets/pdf/*-preview.png
+propositions/chartes-graphiques.zip
+/tmp/
+site/

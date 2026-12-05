@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rivers Rock — Choisissez votre identité</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;600&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;background:#0D1117;color:#fff;min-height:100vh}
+.bg-grain{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.03'/%3E%3C/svg%3E")}
+header{text-align:center;padding:60px 24px 20px;position:relative;z-index:1}
+header h1{font-family:'Anton',sans-serif;font-size:56px;letter-spacing:3px;color:#fff;text-transform:uppercase}
+header p{font-family:'Space Mono',monospace;font-size:13px;color:rgba(255,255,255,0.4);margin-top:8px}
+.btn-zip{display:inline-block;margin-top:14px;padding:10px 24px;border-radius:8px;background:rgba(255,255,255,0.06);color:rgba(255,255,255,0.6);text-decoration:none;font-family:'Space Mono',monospace;font-size:11px;border:1px solid rgba(255,255,255,0.08);transition:.2s;letter-spacing:.5px}
+.btn-zip:hover{background:rgba(255,255,255,0.1);color:#fff;border-color:rgba(255,255,255,0.15)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px;max-width:1200px;margin:40px auto;padding:0 24px;position:relative;z-index:1}
+.card{display:flex;flex-direction:column;background:rgba(255,255,255,0.04);border-radius:12px;border:1px solid rgba(255,255,255,0.06);border-top:3px solid;overflow:hidden;transition:.3s;box-shadow:0 4px 12px rgba(0,0,0,0.2)}
+.card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,0.3)}
+.card-link{display:block;text-decoration:none;color:#fff;transition:.3s}
+.card-link:hover{background:rgba(255,255,255,0.03)}
+.card-header{padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.card-header .num{font-family:'Anton',sans-serif;font-size:14px;color:rgba(255,255,255,0.2)}
+.card-header .badge{font-size:10px;padding:3px 10px;border-radius:10px;text-transform:uppercase;letter-spacing:1px}
+.badge-fluid{background:rgba(212,168,67,0.15);color:#D4A843}
+.badge-rock{background:rgba(255,59,0,0.15);color:#FF3B00}
+.badge-vintage{background:rgba(201,168,76,0.15);color:#C9A84C}
+.badge-ponts{background:rgba(255,183,3,0.15);color:#FFB703}
+.badge-bitume{background:rgba(244,208,63,0.15);color:#F4D03F}
+.badge-cordes{background:rgba(255,183,77,0.15);color:#FFB74D}
+.badge-heritage{background:rgba(212,175,55,0.15);color:#D4AF37}
+.badge-rubicon{background:rgba(230,81,0,0.15);color:#E65100}
+.badge-minuit{background:rgba(201,168,124,0.15);color:#C9A87C}
+.card-preview{height:160px;display:flex;align-items:center;justify-content:center;position:relative}
+.card-preview svg{max-width:120px;max-height:80px}
+.card-body{padding:16px 24px;flex:1;display:flex;flex-direction:column;justify-content:center}
+.card-body h2{font-family:'Anton',sans-serif;font-size:22px;letter-spacing:1px;margin-bottom:4px}
+.card-body .tag{font-size:11px;color:rgba(255,255,255,0.35);text-transform:uppercase;letter-spacing:1px;margin-bottom:8px}
+.card-body p{font-size:13px;line-height:1.5;color:rgba(255,255,255,0.6)}
+.card-actions{display:flex;gap:8px;padding:12px 24px 16px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,0.06);background:rgba(0,0,0,0.12);border-radius:0 0 12px 12px}
+.card-actions a{font-family:'Space Mono',monospace;font-size:11px;padding:7px 16px;border-radius:6px;text-decoration:none;transition:.2s;letter-spacing:0.5px;font-weight:600}
+.card-actions .btn-site{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.85)}
+.card-actions .btn-site:hover{background:rgba(255,255,255,0.2);color:#fff}
+.card-actions .btn-pdf{background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.5)}
+.card-actions .btn-pdf:hover{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.8)}
+.legend{max-width:800px;margin:40px auto;padding:0 24px;text-align:center;position:relative;z-index:1}
+.legend table{width:100%;border-collapse:collapse;font-size:12px;color:rgba(255,255,255,0.5)}
+.legend th,.legend td{padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.04);text-align:left}
+.legend th{font-family:'Anton',sans-serif;font-size:11px;color:rgba(255,255,255,0.3);text-transform:uppercase;letter-spacing:1px}
+footer{text-align:center;padding:40px 24px;color:rgba(255,255,255,0.2);font-size:12px;position:relative;z-index:1}
+</style>
+</head>
+<body>
+<div class="bg-grain"></div>
+<header>
+  <h1>RIVERS ROCK</h1>
+  <p>Choisissez l'identité visuelle du groupe — 15 propositions</p>
+  <a class="btn-zip" href="chartes-graphiques.zip">⬇ Télécharger toutes les chartes (ZIP)</a>
+</header>
+
+<div class="grid">
+
+  <!-- 00 Ombre & Lumiere -->
+<div class="card" style="border-top-color:#BDBDBD">
+  <a href="00-originale/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">00</span>
+      <span class="badge" style="background:rgba(189,189,189,0.15);color:#BDBDBD">N&B</span>
+    </div>
+    <div class="card-preview" style="background:linear-gradient(135deg,#0A0A0A,#2B2B2B)">
+      <svg viewBox="0 0 100 100" width="90" height="90">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#BDBDBD" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#BDBDBD" stroke-width="0.5"/>
+        <line x1="50" y1="8" x2="50" y2="42" stroke="#BDBDBD" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="50" y1="58" x2="50" y2="92" stroke="#BDBDBD" stroke-width="3.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2 style="font-family:'Playfair Display',serif;font-weight:400">Ombre &amp; Lumiere</h2>
+      <div class="tag">Playfair Display · Inter · Space Mono</div>
+      <p>Noir et blanc, clair-obscur, argentique. Le groupe vu par le viseur — l'essentiel, sans artifice.</p>
+    </div>
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="00-originale/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="00-originale/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="00-originale/charte-graphique-00-originale.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 01 Fluid Wave -->
+<div class="card" style="border-top-color:#D4A843">
+  <a href="01-fluid-wave/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">01</span>
+      <span class="badge badge-fluid">Organique</span>
+    </div>
+    <div class="card-preview" style="background:linear-gradient(135deg,#1A4A3A,#4A9B8E)">
+      <svg viewBox="0 0 200 40" width="140" height="30">
+        <path d="M10,20 C40,0 70,40 100,20 C130,0 160,40 190,20" fill="none" stroke="#D4A843" stroke-width="3" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2>Fluid Wave</h2>
+      <div class="tag">Playfair Display · Nunito</div>
+      <p>Organique et contemporain — vert profond, ambre, vague seule. Élégant et fluide.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="01-fluid-wave/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="01-fluid-wave/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="01-fluid-wave/charte-graphique-01-fluid-wave.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 02 Rock Brut -->
+<div class="card" style="border-top-color:#FF3B00">
+  <a href="02-rock-brut/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">02</span>
+      <span class="badge badge-rock">Industriel</span>
+    </div>
+    <div class="card-preview" style="background:#0A0A0A">
+      <svg viewBox="0 0 100 100" width="90" height="90">
+        <polygon points="50,8 86.4,29 86.4,71 50,92 13.6,71 13.6,29" fill="none" stroke="#FF3B00" stroke-width="4"/>
+        <polygon points="50,16 78.1,33.5 78.1,66.5 50,84 21.9,66.5 21.9,33.5" fill="none" stroke="#fff" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2>Rock Brut</h2>
+      <div class="tag">Anton · Inter Tight · JetBrains Mono</div>
+      <p>Industriel et performatif — noir, orange vif, hexagone. Puissant et radical.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="02-rock-brut/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="02-rock-brut/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="02-rock-brut/charte-graphique-02-rock-brut.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 03 Scène & Vintage -->
+<div class="card" style="border-top-color:#C9A84C">
+  <a href="03-scene-vintage/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">03</span>
+      <span class="badge badge-vintage">Vintage</span>
+    </div>
+    <div class="card-preview" style="background:linear-gradient(135deg,#1A3A5C,#1A5C5C)">
+      <svg viewBox="0 0 100 100" width="100" height="100">
+        <circle cx="50" cy="50" r="42" fill="none" stroke="#fff" stroke-width="4" style="filter:drop-shadow(0 0 8px rgba(232,93,58,0.5))"/>
+        <path d="M18,50 Q30,42 42,50 Q54,58 66,50 Q78,42 90,50" fill="none" stroke="#E85D3A" stroke-width="3.5" style="filter:drop-shadow(0 0 6px rgba(232,93,58,0.6))"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2>Scène &amp; Vintage</h2>
+      <div class="tag">Anton · Bebas Neue · Space Mono</div>
+      <p>Nostalgique et lumineux — teal, terracotta, or, écusson néon, timbre disque. La plus aboutie.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="03-scene-vintage/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="03-scene-vintage/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="03-scene-vintage/charte-graphique-03-scene-vintage.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 04 Ponts & Lumière -->
+<div class="card" style="border-top-color:#FFB703">
+  <a href="04-ponts-lumiere/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">04</span>
+      <span class="badge badge-ponts">Architectural</span>
+    </div>
+    <div class="card-preview" style="background:linear-gradient(135deg,#0D1B2A,#1B263B)">
+      <svg viewBox="0 0 200 80" width="160" height="50">
+        <path d="M10,70 Q50,10 100,30 Q150,10 190,70" fill="none" stroke="#E0E1DD" stroke-width="2"/>
+        <path d="M10,76 Q50,16 100,36 Q150,16 190,76" fill="none" stroke="#FFB703" stroke-width="1.5"/>
+        <circle cx="100" cy="33" r="4" fill="#FFB703"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2>Ponts &amp; Lumière</h2>
+      <div class="tag">Teko · Raleway · DM Mono</div>
+      <p>Architectural et nocturne — bleu nuit, acier, lumière, pont arc. Atmosphérique et cinématographique.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="04-ponts-lumiere/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="04-ponts-lumiere/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="04-ponts-lumiere/charte-graphique-04-ponts-lumiere.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 05 Neon Nights -->
+<div class="card" style="border-top-color:#FF2D95">
+  <a href="05-neon-nights/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">05</span>
+      <span class="badge badge-vintage" style="background:rgba(255,45,149,0.15);color:#FF2D95">Cyberpunk</span>
+    </div>
+    <div class="card-preview" style="background:linear-gradient(135deg,#0F0B1A,#1A0B2E)">
+      <svg viewBox="0 0 100 100" width="90" height="90">
+        <circle cx="50" cy="50" r="35" fill="none" stroke="#00F5FF" stroke-width="2.5"/>
+        <polyline points="68,28 78,20 74,35 80,42" fill="none" stroke="#FF2D95" stroke-width="2.5"/>
+        <circle cx="50" cy="50" r="8" fill="#FF2D95"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2>Neon Nights</h2>
+      <div class="tag">Orbitron · Rajdhani · JetBrains Mono</div>
+      <p>Cyberpunk et urbain — violet, rose néon, cyan, éclairs. Rouen la nuit, bitume mouillé, néons.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="05-neon-nights/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="05-neon-nights/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="05-neon-nights/charte-graphique-05-neon-nights.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 06 Sable & Bronze -->
+<div class="card" style="border-top-color:#CC6B49">
+  <a href="06-sable-bronze/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">06</span>
+      <span class="badge" style="background:rgba(204,107,73,0.15);color:#CC6B49">Voyage</span>
+    </div>
+    <div class="card-preview" style="background:linear-gradient(135deg,#D4A373,#FEFAE0)">
+      <svg viewBox="0 0 100 100" width="90" height="90">
+        <circle cx="50" cy="50" r="28" fill="#B5835A"/>
+        <polygon points="50,22 58,40 42,40" fill="#B5835A"/>
+        <polygon points="50,78 42,60 58,60" fill="#B5835A"/>
+        <polygon points="22,50 40,42 40,58" fill="#B5835A"/>
+        <polygon points="78,50 60,42 60,58" fill="#B5835A"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2>Sable &amp; Bronze</h2>
+      <div class="tag">Cinzel · Lato · Cormorant</div>
+      <p>Voyage et nature — sable, terre cuite, bronze, vert palmier. Chaleur du désert, lumière dorée, matières naturelles.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="06-sable-bronze/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="06-sable-bronze/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="06-sable-bronze/charte-graphique-06-sable-bronze.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 07 Nordik -->
+<div class="card" style="border-top-color:#B8B5A8">
+  <a href="07-nordik/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">07</span>
+      <span class="badge" style="background:rgba(184,181,168,0.15);color:#4A4A4A">Minimal</span>
+    </div>
+    <div class="card-preview" style="background:#FAFAFA">
+      <div style="width:80px;height:2px;background:#B8B5A8"></div>
+    </div>
+    <div class="card-body">
+      <h2 style="font-weight:200;text-transform:lowercase;letter-spacing:4px">nordik</h2>
+      <div class="tag">Inter (tous usages)</div>
+      <p>Minimaliste scandinave — blanc, gris, vide, espace. Un trait horizontal comme seul logo. Le degré zéro du design.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="07-nordik/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="07-nordik/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="07-nordik/charte-graphique-07-nordik.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 08 Grunge -->
+<div class="card" style="border-top-color:#FF3366">
+  <a href="08-grunge/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">08</span>
+      <span class="badge" style="background:rgba(255,51,102,0.15);color:#FF3366">Punk</span>
+    </div>
+    <div class="card-preview" style="background:#F5EADD">
+      <div style="width:60px;height:60px;border-radius:50%;background:#FF3366;display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;font-weight:bold;transform:rotate(-5deg)">R</div>
+    </div>
+    <div class="card-body">
+      <h2 style="text-transform:uppercase;letter-spacing:-1px;color:#FF3366">Grunge</h2>
+      <div class="tag">Rubik Glitch · Space Mono · Syne Mono</div>
+      <p>Anti-design — photocopies, marqueur rose, tampon, imperfection volontaire. Zine des années 90.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="08-grunge/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="08-grunge/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="08-grunge/charte-graphique-08-grunge.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 09 Jazz Club -->
+<div class="card" style="border-top-color:#C9A86C">
+  <a href="09-jazz-club/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">09</span>
+      <span class="badge" style="background:rgba(201,168,108,0.15);color:#C9A86C">Jazz</span>
+    </div>
+    <div class="card-preview" style="background:#0A0A0A">
+      <svg viewBox="0 0 100 100" width="80" height="80">
+        <circle cx="50" cy="50" r="30" fill="none" stroke="#C9A86C" stroke-width="2"/>
+        <line x1="20" y1="50" x2="80" y2="50" stroke="#C9A86C" stroke-width="1"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2 style="font-family:'Playfair Display',serif;color:#C9A86C">Jazz Club</h2>
+      <div class="tag">Playfair Display · Karla · DM Mono</div>
+      <p>Club de jazz enfumé — cuivres, velours rouge, projecteur, ligne dorée, label de vinyle de luxe.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="09-jazz-club/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="09-jazz-club/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="09-jazz-club/charte-graphique-09-jazz-club.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 10 Bitume -->
+<div class="card" style="border-top-color:#F4D03F">
+  <a href="10-bitume/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">10</span>
+      <span class="badge badge-bitume">Street</span>
+    </div>
+    <div class="card-preview" style="background:#2C2C2C">
+      <svg viewBox="0 0 100 100" width="90" height="90">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#F4D03F" stroke-width="3"/>
+        <text x="50" y="56" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#A93226" font-weight="bold">B</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2>Bitume</h2>
+      <div class="tag">Bangers · Space Mono</div>
+      <p>Street art et urbain — gris béton, jaune fluo, rouge brique. Pochoir stencil, graffitis, énergie de la rue.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="10-bitume/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="10-bitume/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="10-bitume/charte-graphique-10-bitume.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 11 Cordes & Voix -->
+<div class="card" style="border-top-color:#FFB74D">
+  <a href="11-cordes-voix/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">11</span>
+      <span class="badge badge-cordes">Acoustique</span>
+    </div>
+    <div class="card-preview" style="background:#FFF8F0">
+      <svg viewBox="0 0 100 100" width="90" height="90">
+        <circle cx="50" cy="50" r="40" fill="none" stroke="#6D4C41" stroke-width="1.5" opacity="0.5"/>
+        <path d="M15,50 Q40,35 50,50 Q60,65 85,50" fill="none" stroke="#FFB74D" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2 style="font-family:'Playfair Display',serif">Cordes &amp; Voix</h2>
+      <div class="tag">Playfair Display · Lato</div>
+      <p>Acoustique et intimiste — crème chaud, acajou, ambre. Cordes qui vibrent, concert au coin du feu.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="11-cordes-voix/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="11-cordes-voix/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="11-cordes-voix/charte-graphique-11-cordes-voix.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 12 Héritage -->
+<div class="card" style="border-top-color:#D4AF37">
+  <a href="12-heritage/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">12</span>
+      <span class="badge badge-heritage">Patrimoine</span>
+    </div>
+    <div class="card-preview" style="background:linear-gradient(135deg,#1A237E,#4E342E)">
+      <svg viewBox="0 0 120 120" width="100" height="100">
+        <circle cx="60" cy="60" r="50" fill="none" stroke="#D4AF37" stroke-width="2" opacity="0.6"/>
+        <path d="M60,20 L75,40 L90,60 L75,80 L60,100 L45,80 L30,60 L45,40 Z" fill="#D4AF37" opacity="0.2"/>
+        <circle cx="60" cy="60" r="8" fill="#D4AF37"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2 style="font-family:'Cinzel',serif;letter-spacing:2px">Héritage</h2>
+      <div class="tag">Cinzel · Lora · Cormorant</div>
+      <p>Patrimoine normand — bleu vitrail, or feuille, brun colombage. Rosace gothique, intemporel et sacré.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="12-heritage/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="12-heritage/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="12-heritage/charte-graphique-12-heritage.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 13 Rubicon -->
+<div class="card" style="border-top-color:#E65100">
+  <a href="13-rubicon/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">13</span>
+      <span class="badge badge-rubicon">Americana</span>
+    </div>
+    <div class="card-preview" style="background:linear-gradient(135deg,#FFF8E1,#1976D2)">
+      <svg viewBox="0 0 100 100" width="90" height="90">
+        <circle cx="50" cy="50" r="38" fill="none" stroke="#E65100" stroke-width="3" stroke-dasharray="6 4"/>
+        <circle cx="50" cy="50" r="10" fill="#E65100"/>
+        <text x="50" y="54" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#FFF8E1" font-weight="bold">RR</text>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2 style="font-family:'Oswald',sans-serif">Rubicon</h2>
+      <div class="tag">Oswald · Anton · Source Sans</div>
+      <p>Road trip et americana — orange route, bleu ciel, vert pin. Badge Route 66, horizon infini.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="13-rubicon/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="13-rubicon/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="13-rubicon/charte-graphique-13-rubicon.pdf">Charte PDF</a></div>
+</div>
+
+  <!-- 14 Minuit -->
+<div class="card" style="border-top-color:#C9A87C">
+  <a href="14-minuit/assets/index.html" class="card-link">
+    <div class="card-header">
+      <span class="num">14</span>
+      <span class="badge badge-minuit">French</span>
+    </div>
+    <div class="card-preview" style="background:#0D0D0D">
+      <svg viewBox="0 0 120 120" width="100" height="100">
+        <circle cx="60" cy="60" r="45" fill="none" stroke="#C9A87C" stroke-width="1" opacity="0.3"/>
+        <path d="M30,40 A35,35 0 1,1 90,40" fill="none" stroke="#C9A87C" stroke-width="2.5"/>
+        <circle cx="55" cy="45" r="30" fill="#0D0D0D"/>
+      </svg>
+    </div>
+    <div class="card-body">
+      <h2 style="font-family:'Playfair Display',serif;color:#C9A87C">Minuit</h2>
+      <div class="tag">Playfair Display · Karla · DM Mono</div>
+      <p>French touch et élégance — noir velours, bordeaux, or bruni. Lune croissante, nuit rouennaise chic.</p>
+    </div>
+    
+  </a>
+  <div class="card-actions">      <a class="btn-site" href="14-minuit/assets/index.html">🌐 Site</a>
+      <a class="btn-pdf" href="14-minuit/assets/preview.html">Aperçu</a>
+      <a class="btn-pdf" href="14-minuit/charte-graphique-14-minuit.pdf">Charte PDF</a></div>
+</div>
+
+</div>
+
+<div class="legend">
+  <table>
+    <tr><th></th><th>Palette</th><th>Logo</th><th>Font hero</th><th>Font corps</th><th>Ambiance</th></tr>
+    <tr><td><strong style="color:#BDBDBD">00</strong></td><td>Noir · Gris · Blanc</td><td>🔘 Diaphragme</td><td>Playfair Display</td><td>Inter</td><td>Clair-obscur</td></tr>
+    <tr><td><strong style="color:#D4A843">01</strong></td><td>Vert profond · Ambre</td><td>🌊 Vague seule</td><td>Playfair Display</td><td>Nunito</td><td>Organique</td></tr>
+    <tr><td><strong style="color:#FF3B00">02</strong></td><td>Noir · Orange vif</td><td>⬡ Hexagone</td><td>Anton</td><td>Inter Tight</td><td>Industriel</td></tr>
+    <tr><td><strong style="color:#C9A84C">03</strong></td><td>Teal · Terracotta · Or</td><td>🎯 Écusson + timbre</td><td>Anton</td><td>Montserrat</td><td>Vintage</td></tr>
+    <tr><td><strong style="color:#FFB703">04</strong></td><td>Nuit · Acier · Lumière</td><td>🌉 Pont arc</td><td>Teko</td><td>Raleway</td><td>Architectural</td></tr>
+    <tr><td><strong style="color:#FF2D95">05</strong></td><td>Violet · Rose · Cyan</td><td>⚡ Éclairs + cercle</td><td>Orbitron</td><td>Rajdhani</td><td>Cyberpunk</td></tr>
+    <tr><td><strong style="color:#CC6B49">06</strong></td><td>Sable · Terre cuite · Bronze</td><td>☀️ Soleil rayonnant</td><td>Cinzel</td><td>Lato</td><td>Voyage</td></tr>
+    <tr><td><strong style="color:#4A4A4A">07</strong></td><td>Blanc · Gris · Lin</td><td>— Trait horizontal</td><td>Inter</td><td>Inter</td><td>Minimal</td></tr>
+    <tr><td><strong style="color:#FF3366">08</strong></td><td>Papier · Toner · Rose</td><td>🔴 Tampon rond</td><td>Rubik Glitch</td><td>Space Mono</td><td>Grunge</td></tr>
+    <tr><td><strong style="color:#C9A86C">09</strong></td><td>Noir · Or · Cuivre · Rouge</td><td>🎯 Cercle + ligne</td><td>Playfair Display</td><td>Karla</td><td>Jazz</td></tr>
+    <tr><td><strong style="color:#F4D03F">10</strong></td><td>Gris · Jaune fluo · Rouge</td><td>🔲 Pochoir stencil</td><td>Bangers</td><td>Space Mono</td><td>Street art</td></tr>
+    <tr><td><strong style="color:#FFB74D">11</strong></td><td>Crème · Acajou · Ambre</td><td>🎸 Corde vibrante</td><td>Playfair Display</td><td>Lato</td><td>Acoustique</td></tr>
+    <tr><td><strong style="color:#D4AF37">12</strong></td><td>Vitrail · Or · Colombage</td><td>⛪ Rosace gothique</td><td>Cinzel</td><td>Lora</td><td>Patrimoine</td></tr>
+    <tr><td><strong style="color:#E65100">13</strong></td><td>Orange · Bleu ciel · Vert</td><td>🛣️ Badge Route 66</td><td>Oswald</td><td>Source Sans</td><td>Road trip</td></tr>
+    <tr><td><strong style="color:#C9A87C">14</strong></td><td>Noir · Bordeaux · Or bruni</td><td>🌙 Croissant de lune</td><td>Playfair Display</td><td>Karla</td><td>French touch</td></tr>
+  </table>
+</div>
+
+<footer>
+  Rivers Rock — 15 propositions · 27 juin 2026
+</footer>
+</body>
+</html>

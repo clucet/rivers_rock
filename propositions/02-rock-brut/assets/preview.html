@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rock Brut — Aperçu · Rivers Rock</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Space+Mono&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0D1117;--bg2:#161B22;--bg3:#1C2333;--text:#E6EDF3;--text2:#8B949E;--border:rgba(255,255,255,0.06);--accent:#0A0A0A;--radius:10px}
+body{font-family:'Montserrat',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
+.bg-grain{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)' opacity='0.03'/%3E%3C/svg%3E")}
+.container{max-width:1100px;margin:0 auto;padding:24px;position:relative;z-index:1}
+
+/* Header */
+.header{text-align:center;padding:60px 0 20px;position:relative}
+.header .num{font-family:'Anton',sans-serif;font-size:14px;color:rgba(255,255,255,0.15);letter-spacing:4px;text-transform:uppercase}
+.header h1{font-family:'Anton',sans-serif;font-size:42px;letter-spacing:2px;margin:8px 0;background:linear-gradient(135deg,var(--text) 30%,#0A0A0A);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.header .tagline{font-size:13px;color:var(--text2);font-family:'Space Mono',monospace}
+.header-actions{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.header-actions a{padding:10px 24px;border-radius:8px;text-decoration:none;font-family:'Space Mono',monospace;font-size:12px;transition:.2s;letter-spacing:.5px}
+.btn-site{background:#0A0A0A;color:#fff}
+.btn-site:hover{filter:brightness(1.15)}
+.btn-back{background:rgba(255,255,255,0.06);color:var(--text2)}
+.btn-back:hover{background:rgba(255,255,255,0.1);color:var(--text)}
+
+/* Sections */
+.section{margin:48px 0}
+.section-title{font-family:'Anton',sans-serif;font-size:20px;letter-spacing:1px;margin-bottom:16px;padding-bottom:8px;border-bottom:1px solid var(--border)}
+
+/* Logos */
+.logo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:16px}
+.logo-card{background:var(--bg2);border-radius:var(--radius);border:1px solid var(--border);padding:20px;text-align:center;transition:.2s}
+.logo-card:hover{background:var(--bg3)}
+.logo-card.missing{opacity:0.3}
+.logo-frame{height:100px;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+.logo-frame img{max-width:100%;max-height:100%;object-fit:contain}
+.logo-label{font-size:12px;font-weight:600}
+.logo-fname{font-size:10px;color:var(--text2);margin-top:2px}
+.missing-icon{color:var(--text2);font-size:24px}
+
+/* Animated logo iframe */
+.anim-wrapper{max-width:300px;margin:0 auto;border-radius:var(--radius);overflow:hidden;border:1px solid var(--border)}
+.anim-wrapper iframe{width:100%;aspect-ratio:9/16;display:block;border:none}
+
+/* Palette */
+.palette-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.swatch{border-radius:var(--radius);height:80px;position:relative;overflow:hidden}
+.swatch-info{position:absolute;bottom:0;left:0;right:0;padding:8px 10px;background:rgba(0,0,0,0.2);backdrop-filter:blur(4px);display:flex;justify-content:space-between;align-items:center}
+.swatch-name{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.swatch-hex{font-family:'Space Mono',monospace;font-size:9px;opacity:0.7}
+
+/* Typography */
+.font-row{display:flex;align-items:center;gap:16px;padding:12px 16px;background:var(--bg2);border-radius:var(--radius);border:1px solid var(--border);margin-bottom:8px}
+.font-role{font-size:10px;font-weight:600;color:var(--text2);text-transform:uppercase;letter-spacing:1px;min-width:60px}
+.font-name{font-size:14px;min-width:130px}
+.font-specimen{font-size:18px;color:var(--text);flex:1;text-align:right}
+
+/* Flags */
+.flags-wrap{display:flex;flex-wrap:wrap;gap:8px}
+.flag-badge{padding:5px 14px;border-radius:20px;font-size:11px;background:#0A0A0A22;color:#0A0A0A;border:1px solid #0A0A0A44;font-family:'Space Mono',monospace}
+
+/* PDFs */
+.pdf-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.pdf-card{background:var(--bg2);border-radius:var(--radius);border:1px solid var(--border);overflow:hidden;text-decoration:none;color:var(--text);transition:.2s}
+.pdf-card:hover{background:var(--bg3);transform:translateY(-2px)}
+.pdf-card .pdf-thumb{width:100%;height:150px;object-fit:cover;display:block;background:var(--bg3)}
+.pdf-icon{height:150px;display:flex;align-items:center;justify-content:center;font-size:36px;background:var(--bg3)}
+.pdf-info{padding:10px 12px;display:flex;justify-content:space-between;align-items:center}
+.pdf-name{font-size:12px;font-weight:600}
+.pdf-size{font-size:10px;color:var(--text2);font-family:'Space Mono',monospace}
+
+/* Template thumbnails */
+.tmpl-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.tmpl-card{background:var(--bg2);border-radius:var(--radius);border:1px solid var(--border);padding:8px;text-align:center;transition:.2s}
+.tmpl-card:hover{background:var(--bg3)}
+.tmpl-card img{width:100%;height:80px;object-fit:contain;display:block;border-radius:4px}
+.tmpl-placeholder{width:100%;height:80px;display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:20px;background:var(--bg3);border-radius:4px}
+.tmpl-name{font-size:10px;margin-top:6px;color:var(--text2);word-break:break-all}
+
+/* Charte */
+.charte-card{display:flex;align-items:center;gap:16px;background:var(--bg2);border-radius:var(--radius);border:1px solid #0A0A0A44;padding:16px 20px}
+.charte-icon{font-size:32px;flex-shrink:0}
+.charte-info{flex:1}
+.charte-title{font-weight:600;font-size:14px}
+.charte-desc{font-size:11px;color:var(--text2);margin-top:2px}
+.charte-btn{padding:8px 20px;border-radius:6px;background:#0A0A0A;color:#fff;text-decoration:none;font-family:'Space Mono',monospace;font-size:11px;transition:.2s;flex-shrink:0}
+.charte-btn:hover{filter:brightness(1.15)}
+
+/* Page de comparaison link */
+.back-link{text-align:center;padding:40px 0 20px}
+.back-link a{color:var(--text2);text-decoration:none;font-size:12px;font-family:'Space Mono',monospace;transition:.2s}
+.back-link a:hover{color:var(--text)}
+
+/* Responsive */
+@media(max-width:600px){
+  .header h1{font-size:28px}
+  .logo-grid{grid-template-columns:repeat(2,1fr)}
+  .palette-grid{grid-template-columns:repeat(2,1fr)}
+  .font-row{flex-wrap:wrap}
+  .font-specimen{text-align:left;width:100%;margin-top:4px}
+  .charte-card{flex-wrap:wrap}
+}
+
+@media(prefers-color-scheme:light){
+  :root{--bg:#F5F5F0;--bg2:#FFFFFF;--bg3:#F0F0EB;--text:#1A1A1A;--text2:#666;--border:rgba(0,0,0,0.08)}
+}
+
+@media(prefers-reduced-motion){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bg-grain"></div>
+<div class="container">
+
+  <div class="header">
+    <div class="num">02-rock-brut · Proposition 02</div>
+    <h1>Rock Brut</h1>
+    <p class="tagline">Flat · Pictogram badges · Chevron wave</p>
+    <div class="header-actions">
+      <a class="btn-site" href="index.html" target="_blank">Voir le site →</a>
+      <a class="btn-back" href="../../propositions/">← Toutes les propositions</a>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Logo · 5 variantes</div>
+    <div class="logo-grid">
+        <div class="logo-card">
+          <div class="logo-frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+CiAgPHBvbHlsaW5lIHBvaW50cz0iNTAsNCA5My4zLDI5IDkzLjMsNzEgNTAsOTYgNi43LDcxIDYuNywyOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkYzQjAwIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwb2x5Z29uIHBvaW50cz0iNTAsMTUuMiA4NC42LDM2LjIgODQuNiw2My44IDUwLDg0LjggMTUuNCw2My44IDE1LjQsMzYuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8dGV4dCB4PSI0MiIgeT0iNjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBbnRvbiwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMiIgZmlsbD0iI0ZGRkZGRiIgZm9udC13ZWlnaHQ9IjcwMCI+UjwvdGV4dD4KICA8dGV4dCB4PSI1OSIgeT0iNjIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBbnRvbiwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMiIgZmlsbD0iI0ZGRkZGRiIgZm9udC13ZWlnaHQ9IjcwMCI+UjwvdGV4dD4KPC9zdmc+" alt="Standard"></div>
+          <div class="logo-label">Standard</div>
+          <div class="logo-fname">logo.svg</div>
+        </div>
+        <div class="logo-card">
+          <div class="logo-frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+CiAgPHBvbHlsaW5lIHBvaW50cz0iNTAsNCA5My4zLDI5IDkzLjMsNzEgNTAsOTYgNi43LDcxIDYuNywyOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwb2x5bGluZSBwb2ludHM9IjUwLDE1LjIgODQuNiwzNi4yIDg0LjYsNjMuOCA1MCw4NC44IDE1LjQsNjMuOCAxNS40LDM2LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHRleHQgeD0iNDIiIHk9IjYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQW50b24sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZpbGw9IiNGRkZGRkYiIGZvbnQtd2VpZ2h0PSI3MDAiPlI8L3RleHQ+CiAgPHRleHQgeD0iNTkiIHk9IjYyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQW50b24sIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMzIiIGZpbGw9IiNGRkZGRkYiIGZvbnQtd2VpZ2h0PSI3MDAiPlI8L3RleHQ+Cjwvc3ZnPg==" alt="Monochrome"></div>
+          <div class="logo-label">Monochrome</div>
+          <div class="logo-fname">logo-mono.svg</div>
+        </div>
+        <div class="logo-card">
+          <div class="logo-frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCI+CiAgPHBvbHlsaW5lIHBvaW50cz0iNTAsNCA5My4zLDI5IDkzLjMsNzEgNTAsOTYgNi43LDcxIDYuNywyOSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkYzQjAwIiBzdHJva2Utd2lkdGg9IjMuNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxwb2x5bGluZSBwb2ludHM9IjUwLDE1LjIgODQuNiwzNi4yIDg0LjYsNjMuOCA1MCw4NC44IDE1LjQsNjMuOCAxNS40LDM2LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgCiAgCjwvc3ZnPg==" alt="Icône"></div>
+          <div class="logo-label">Icône</div>
+          <div class="logo-fname">logo-icon.svg</div>
+        </div>
+        <div class="logo-card">
+          <div class="logo-frame"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgNjAiIHdpZHRoPSIyMDAiIGhlaWdodD0iNjAiPgogIDxwb2x5Z29uIHBvaW50cz0iMzAsNCA1NS4zLDE3IDU1LjMsNDMgMzAsNTYgNC43LDQzIDQuNywxNyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkYzQjAwIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8cG9seWdvbiBwb2ludHM9IjMwLDEwIDQ5LjYsMjEgNDkuNiwzOSAzMCw1MCAxMC40LDM5IDEwLjQsMjEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSIxLjUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICA8dGV4dCB4PSI3NSIgeT0iMzYiIGZvbnQtZmFtaWx5PSJBbnRvbiwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iI0ZGRkZGRiIgZm9udC13ZWlnaHQ9IjcwMCI+UiBSPC90ZXh0PgogIDx0ZXh0IHg9IjEyNSIgeT0iMzgiIGZvbnQtZmFtaWx5PSJBbnRvbiwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIxNCIgZmlsbD0iI0ZGRkZGRiIgbGV0dGVyLXNwYWNpbmc9IjIiPlJJVkVSUyBST0NLPC90ZXh0Pgo8L3N2Zz4=" alt="Compact"></div>
+          <div class="logo-label">Compact</div>
+          <div class="logo-fname">logo-compact.svg</div>
+        </div>
+        <div class="logo-card">
+          <div class="logo-frame"><img src="data:image/svg+xml;base64,PHN2ZyBzdHlsZT0ib3BhY2l0eTowLjMiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgdmlld0JveD0iMCAwIDEwMCAxMDAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTAwIj4KICA8cG9seWxpbmUgcG9pbnRzPSI1MCw0IDkzLjMsMjkgOTMuMyw3MSA1MCw5NiA2LjcsNzEgNi43LDI5IiBmaWxsPSJub25lIiBzdHJva2U9IiNGRjNCMDAiIHN0cm9rZS13aWR0aD0iMy41IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiAgPHBvbHlsaW5lIHBvaW50cz0iNTAsMTUuMiA4NC42LDM2LjIgODQuNiw2My44IDUwLDg0LjggMTUuNCw2My44IDE1LjQsMzYuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjIiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KICAKICAKPC9zdmc+" alt="Watermark"></div>
+          <div class="logo-label">Watermark</div>
+          <div class="logo-fname">logo-watermark.svg</div>
+        </div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Logo animé</div>
+    <div class="anim-wrapper">
+      <iframe src='templates/logo-animated-rock-brut.html' title='Logo animé Rock Brut' loading='lazy'></iframe>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Palette couleurs <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text2);font-weight:400">(14 couleurs)</span></div>
+    <div class="palette-grid">
+        <div class="swatch" style="background:#0A0A0A">
+          <div class="swatch-info" style="color:#f0f0f0">
+            <span class="swatch-name">Noir</span>
+            <span class="swatch-hex">#0A0A0A</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#FF3B00">
+          <div class="swatch-info" style="color:#f0f0f0">
+            <span class="swatch-name">Accent</span>
+            <span class="swatch-hex">#FF3B00</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#FFFFFF">
+          <div class="swatch-info" style="color:#1a1a1a">
+            <span class="swatch-name">Blanc</span>
+            <span class="swatch-hex">#FFFFFF</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#4A9B8E">
+          <div class="swatch-info" style="color:#1a1a1a">
+            <span class="swatch-name">Vert accent</span>
+            <span class="swatch-hex">#4A9B8E</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#222222">
+          <div class="swatch-info" style="color:#f0f0f0">
+            <span class="swatch-name">Gris foncé</span>
+            <span class="swatch-hex">#222222</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#8C9196">
+          <div class="swatch-info" style="color:#1a1a1a">
+            <span class="swatch-name">Gris acier</span>
+            <span class="swatch-hex">#8C9196</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#0A0A0A">
+          <div class="swatch-info" style="color:#f0f0f0">
+            <span class="swatch-name">Bleu Seine</span>
+            <span class="swatch-hex">#0A0A0A</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#0A0A0A">
+          <div class="swatch-info" style="color:#f0f0f0">
+            <span class="swatch-name">bleu</span>
+            <span class="swatch-hex">#0A0A0A</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#4A9B8E">
+          <div class="swatch-info" style="color:#1a1a1a">
+            <span class="swatch-name">Vert d'eau</span>
+            <span class="swatch-hex">#4A9B8E</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#222222">
+          <div class="swatch-info" style="color:#f0f0f0">
+            <span class="swatch-name">Teal profond</span>
+            <span class="swatch-hex">#222222</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#FF3B00">
+          <div class="swatch-info" style="color:#f0f0f0">
+            <span class="swatch-name">Terracotta</span>
+            <span class="swatch-hex">#FF3B00</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#FFFFFF">
+          <div class="swatch-info" style="color:#1a1a1a">
+            <span class="swatch-name">Or vieilli</span>
+            <span class="swatch-hex">#FFFFFF</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#222222">
+          <div class="swatch-info" style="color:#f0f0f0">
+            <span class="swatch-name">Vert repère</span>
+            <span class="swatch-hex">#222222</span>
+          </div>
+        </div>
+        <div class="swatch" style="background:#222222">
+          <div class="swatch-info" style="color:#f0f0f0">
+            <span class="swatch-name">Blanc cassé</span>
+            <span class="swatch-hex">#222222</span>
+          </div>
+        </div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Typographie</div>
+    
+        <div class="font-row">
+          <div class="font-role">HERO</div>
+          <div class="font-name">Anton</div>
+          <div class="font-specimen" style="font-family:'Anton',sans-serif">Aa Bb 0123</div>
+        </div>
+        <div class="font-row">
+          <div class="font-role">LOGO</div>
+          <div class="font-name">Anton</div>
+          <div class="font-specimen" style="font-family:'Anton',sans-serif">Aa Bb 0123</div>
+        </div>
+        <div class="font-row">
+          <div class="font-role">BODY</div>
+          <div class="font-name">Inter Tight</div>
+          <div class="font-specimen" style="font-family:'Inter Tight',sans-serif">Aa Bb 0123</div>
+        </div>
+        <div class="font-row">
+          <div class="font-role">BADGE</div>
+          <div class="font-name">Inter Tight</div>
+          <div class="font-specimen" style="font-family:'Inter Tight',sans-serif">Aa Bb 0123</div>
+        </div>
+        <div class="font-row">
+          <div class="font-role">SONG</div>
+          <div class="font-name">Inter Tight</div>
+          <div class="font-specimen" style="font-family:'Inter Tight',sans-serif">Aa Bb 0123</div>
+        </div>
+        <div class="font-row">
+          <div class="font-role">DATA</div>
+          <div class="font-name">JetBrains Mono</div>
+          <div class="font-specimen" style="font-family:'JetBrains Mono',sans-serif">Aa Bb 0123</div>
+        </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Éléments graphiques</div>
+    <div class="flags-wrap"><span class="flag-badge">Grain overlay</span></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">PDF générés <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text2);font-weight:400">(19 fichiers)</span></div>
+    <div class="pdf-grid">
+        <a class="pdf-card" href="pdf/business-card-cmyk.pdf" target="_blank">
+          <img src="pdf/business-card-cmyk-preview.png" alt="business-card-cmyk.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">business-card-cmyk.pdf</span>
+            <span class="pdf-size">9 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/business-card.pdf" target="_blank">
+          <img src="pdf/business-card-preview.png" alt="business-card.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">business-card.pdf</span>
+            <span class="pdf-size">15 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/cartes-set-4up.pdf" target="_blank">
+          <img src="pdf/cartes-set-4up-preview.png" alt="cartes-set-4up.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">cartes-set-4up.pdf</span>
+            <span class="pdf-size">1720 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/cartes-set-rock-brut-cmyk.pdf" target="_blank">
+          <img src="pdf/cartes-set-rock-brut-cmyk-preview.png" alt="cartes-set-rock-brut-cmyk.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">cartes-set-rock-brut-cmyk.pdf</span>
+            <span class="pdf-size">2100 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/cartes-set-rock-brut.pdf" target="_blank">
+          <img src="pdf/cartes-set-rock-brut-preview.png" alt="cartes-set-rock-brut.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">cartes-set-rock-brut.pdf</span>
+            <span class="pdf-size">1727 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/flyer-rock-brut-cmyk.pdf" target="_blank">
+          <img src="pdf/flyer-rock-brut-cmyk-preview.png" alt="flyer-rock-brut-cmyk.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">flyer-rock-brut-cmyk.pdf</span>
+            <span class="pdf-size">19 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/flyer-rock-brut.pdf" target="_blank">
+          <img src="pdf/flyer-rock-brut-preview.png" alt="flyer-rock-brut.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">flyer-rock-brut.pdf</span>
+            <span class="pdf-size">36 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/poster-rock-brut-cmyk.pdf" target="_blank">
+          <img src="pdf/poster-rock-brut-cmyk-preview.png" alt="poster-rock-brut-cmyk.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">poster-rock-brut-cmyk.pdf</span>
+            <span class="pdf-size">489 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/poster-rock-brut.pdf" target="_blank">
+          <img src="pdf/poster-rock-brut-preview.png" alt="poster-rock-brut.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">poster-rock-brut.pdf</span>
+            <span class="pdf-size">399 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/setlist-rock-brut-cmyk.pdf" target="_blank">
+          <img src="pdf/setlist-rock-brut-cmyk-preview.png" alt="setlist-rock-brut-cmyk.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">setlist-rock-brut-cmyk.pdf</span>
+            <span class="pdf-size">816 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/setlist-rock-brut.pdf" target="_blank">
+          <img src="pdf/setlist-rock-brut-preview.png" alt="setlist-rock-brut.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">setlist-rock-brut.pdf</span>
+            <span class="pdf-size">650 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/stage-plot-cmyk.pdf" target="_blank">
+          <img src="pdf/stage-plot-cmyk-preview.png" alt="stage-plot-cmyk.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">stage-plot-cmyk.pdf</span>
+            <span class="pdf-size">14 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/stage-plot.pdf" target="_blank">
+          <img src="pdf/stage-plot-preview.png" alt="stage-plot.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">stage-plot.pdf</span>
+            <span class="pdf-size">24 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/stickers-rock-brut-cmyk.pdf" target="_blank">
+          <img src="pdf/stickers-rock-brut-cmyk-preview.png" alt="stickers-rock-brut-cmyk.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">stickers-rock-brut-cmyk.pdf</span>
+            <span class="pdf-size">8 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/stickers-rock-brut.pdf" target="_blank">
+          <img src="pdf/stickers-rock-brut-preview.png" alt="stickers-rock-brut.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">stickers-rock-brut.pdf</span>
+            <span class="pdf-size">16 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/t-shirt-techsheet-cmyk.pdf" target="_blank">
+          <img src="pdf/t-shirt-techsheet-cmyk-preview.png" alt="t-shirt-techsheet-cmyk.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">t-shirt-techsheet-cmyk.pdf</span>
+            <span class="pdf-size">14 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/t-shirt-techsheet.pdf" target="_blank">
+          <img src="pdf/t-shirt-techsheet-preview.png" alt="t-shirt-techsheet.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">t-shirt-techsheet.pdf</span>
+            <span class="pdf-size">24 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/tshirt-rock-brut-cmyk.pdf" target="_blank">
+          <img src="pdf/tshirt-rock-brut-cmyk-preview.png" alt="tshirt-rock-brut-cmyk.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">tshirt-rock-brut-cmyk.pdf</span>
+            <span class="pdf-size">10 Ko</span>
+          </div>
+        </a>
+        <a class="pdf-card" href="pdf/tshirt-rock-brut.pdf" target="_blank">
+          <img src="pdf/tshirt-rock-brut-preview.png" alt="tshirt-rock-brut.pdf" loading="lazy" class="pdf-thumb">
+          <div class="pdf-info">
+            <span class="pdf-name">tshirt-rock-brut.pdf</span>
+            <span class="pdf-size">26 Ko</span>
+          </div>
+        </a></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Templates réseaux <span style="font-family:'Space Mono',monospace;font-size:11px;color:var(--text2);font-weight:400">(1 fichiers)</span></div>
+    <div class="tmpl-grid">
+        <div class="tmpl-card">
+          <img src='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKAAAAAbCAMAAADMHHSpAAAAOVBMVEUKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgpbW1v/OwDv7++oqKj////////BZTPmAAAAEnRSTlOFVDmveZFvSl6dQGenrcjAwmRd1xqEAAAB90lEQVR4nM2X4XaDIAyFsTXVOBjI+z/sCAEMiut6praRYuuv79zLTaz6vovSqRA10o4AvNKWStFSSvX5w/XoH7RkfXGNdIXVdWM3htWlGoahi2sYJlrh4rqVUgugFnypIN8rQsUFRKYWvozZ4FtXJwirmnLdpj8BokCFLSDjXQbYtJhEhJpvsVh9jsUNBYuSH2ExNC2mM9hfB/h7incslik50WLPpeMefiF6b9JD4/dTrK5SkKAMAWq6OQIMd4zrCeA1Z5Aw7lE7T1AGNd00S+m5EWLT4jNSPDcsZro7K0iaeeukglWO35DiCtDaBBjdDg9jVjaAScODz2BCXERcAZJg2oYQB8DgMZDfnslaFveVhAemeH7eqHWZcNsjKBU82OIdBe0OIAAPEwAXyawEZDh7CaCjzVijtXGINlxoEKyJKjrajCU8C8aBI+1MRJvDlz58cQ9zrsWmniRyFgPgepSoSkIeeAen+Da1ZrHencUyHqUHQsmIOhZw3gGUAtIozqdw9bKQGqDQsaD93+KlD7ZS3FIwt+gaUaWVFTy8Ub9kMeD2DEJt8TWAVUbS61Z+Z02dOg64IiHb+2aLs81YK1g36vdazKNE9pqSYtX623SxxYvD7RSLt63TLW6fwdJlcKvfy22G4cYGIMEJvlfaTCvFJcnnn8Ef8N5qY7g1ToQAAAAASUVORK5CYII=' alt='lowerthird.png' loading='lazy'>
+          <div class="tmpl-name">lowerthird.png</div>
+        </div></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">Charte Graphique</div>
+    
+        <div class="charte-card">
+          <div class="charte-icon">📘</div>
+          <div class="charte-info">
+            <div class="charte-title">Charte Graphique</div>
+            <div class="charte-desc">77 Ko — PDF complet avec logos, palette et règles d'usage</div>
+          </div>
+          <a href="../charte-graphique-02-rock-brut.pdf" class="charte-btn" target="_blank">Télécharger</a>
+        </div>
+  </div>
+
+  <div class="back-link">
+    <a href="../../propositions/">← Retour à la page de comparaison</a>
+  </div>
+
+</div>
+</body>
+</html>
